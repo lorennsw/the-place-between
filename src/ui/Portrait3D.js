@@ -2,8 +2,31 @@ import * as THREE from 'three';
 import { shared, setLighting, setPointLights } from '../engine/PS1Material.js';
 import { buildWitch } from '../characters/Witch.js';
 
+
 // Retrato 3D del diálogo: el modelo se renderiza en baja resolución sobre un canvas transparente que sobresale del marco.
-const BUILD = { witch: () => { const g = buildWitch(); return { root: g, cam: { pos: [0.15, 1.5, 2.2], look: [-0.12, 1.4, 0], fov: 30 }, yaw: 0.35 }; } };
+import { buildGhost, buildStool } from '../characters/Props.js';
+import { SkeletonActor, loadSkeletonGLB, loadSkeletonTexture } from '../characters/SkeletonActor.js';
+import { ps1Material } from '../engine/PS1Material.js';
+import { tex } from '../engine/Textures.js';
+
+const CAM = (pos, look, fov = 30) => ({ pos, look, fov });
+const skel = (texName, tint = 0xffffff) => async () => {
+  const [g, t] = await Promise.all([loadSkeletonGLB(), loadSkeletonTexture(texName)]);
+  const a = new SkeletonActor(g, t, { tint }); a.setState('idle');
+  return { root: a.root, cam: CAM([0.1, 0.95, 2.7], [0, 0.82, 0], 30), yaw: 0.3, tick: (dt) => a.update(dt, 0) };
+};
+const door = () => {
+  const g = new THREE.Group(), wood = ps1Material({ map: tex.wood(0x5d4030) }), frame = ps1Material({ map: tex.wood(0x3e3028) }), metal = ps1Material({ map: tex.metal(0xb89a50) });
+  const b = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y + h / 2, z); g.add(o); };
+  b(0.14, 2.4, 0.3, frame, -0.6, 0, 0); b(0.14, 2.4, 0.3, frame, 0.6, 0, 0); b(1.34, 0.16, 0.3, frame, 0, 2.4, 0); b(1.1, 2.3, 0.1, wood, 0, 0, 0.02); b(0.09, 0.09, 0.14, metal, 0.38, 1.1, 0.08);
+  return { root: g, cam: CAM([0.1, 1.5, 3.2], [0, 1.2, 0], 30), yaw: 0.25 };
+};
+const BUILD = {
+  witch: async () => ({ root: buildWitch(), cam: CAM([0.15, 1.5, 2.2], [-0.12, 1.4, 0]), yaw: 0.35 }),
+  ghost: async () => { const g = buildGhost(); g.scale.setScalar(1); return { root: g, cam: CAM([0.1, 1.15, 2.4], [0, 1.1, 0]), yaw: 0.25 }; },
+  stool: async () => ({ root: buildStool(), cam: CAM([0.1, 1.0, 2.5], [0, 0.85, 0]), yaw: 0.3 }),
+  skull: skel('base'), pip: skel('variant2'), gbc: skel('gbc'), door,
+};
 const RES = [62, 90];   // píxeles internos (se escala con nearest)
 export class Portrait3D {
   constructor(canvas, game) {
@@ -12,15 +35,15 @@ export class Portrait3D {
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, RES[0] / RES[1], 0.1, 50);
     this.res = new THREE.Vector2(RES[0], RES[1]); this.items = {};
   }
-  show(kind) {
+  async show(kind) {
     if (this.model) { this.scene.remove(this.model.root); this.model = null; }
     this.kind = kind; this.active = !!kind; this.canvas.style.display = kind ? 'block' : 'none'; if (!kind) return;
-    const m = (this.items[kind] ||= BUILD[kind]()); this.model = m; this.scene.add(m.root); m.root.position.set(0, -500, 0);   // lejos del resto del mundo: así no le afectan luces de la zona
+    const m = (this.items[kind] ||= await BUILD[kind]()); if (this.kind !== kind) return; this.model = m; this.scene.add(m.root); m.root.position.set(0, -500, 0);   // lejos del resto del mundo: así no le afectan luces de la zona
     this.cam.fov = m.cam.fov; this.cam.updateProjectionMatrix();
     this.cam.position.set(m.cam.pos[0], m.cam.pos[1] - 500, m.cam.pos[2]); this.cam.lookAt(m.cam.look[0], m.cam.look[1] - 500, m.cam.look[2]);
   }
   render(dt, time) {
-    if (!this.active || !this.model) return; this.t += dt; const m = this.model;
+    if (!this.active || !this.model) return; this.t += dt; const m = this.model; m.tick?.(dt);
     m.root.rotation.y = m.yaw + Math.sin(this.t * 0.9) * 0.12; m.root.position.y = -500 + Math.sin(this.t * 1.6) * 0.012;
     const moths = m.root.userData.moths; if (moths) { moths.position.y = Math.sin(this.t * 2.2) * 0.04; moths.rotation.y = Math.sin(this.t * 1.1) * 0.2; }
     // iluminación propia (luz cálida de tienda) y resolución propia; después se restaura la de la zona

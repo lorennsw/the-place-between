@@ -24,14 +24,14 @@ const SCENES = {
     const white = tex.solid(0xdcdce6), metal = tex.metal(0x9a9aa8);
     box(g, 1.3, 0.12, 2.5, metal, 0, 0.45, 0); box(g, 1.2, 0.22, 2.4, white, 0, 0.57, 0); box(g, 0.7, 0.14, 0.5, tex.solid(0xf4f4ff), 0, 0.79, -0.85);
     box(g, 1.3, 0.7, 0.1, metal, 0, 0.45, -1.28); box(g, 1.3, 0.55, 0.1, metal, 0, 0.45, 1.28);
-    box(g, 1.2, 0.1, 1.5, tex.cloth(0x7a8ab0), 0, 0.77, 0.35);                    // manta
-    o.actor.root.position.set(0, 0.8, -0.2); o.actor.root.rotation.y = 0; o.actor.setState('lie'); o.actor.root.scale.setScalar(0.9);
+    box(g, 1.2, 0.1, 0.8, tex.cloth(0x7a8ab0), 0, 0.77, 0.8);                    // manta
+    o.actor.root.position.set(0, 0.98, 0.5); o.actor.root.rotation.y = 0; o.actor.snap('lie'); o.actor.root.scale.setScalar(0.9);
     adult(g, 1.55, 0, 0.2, -Math.PI / 2);                                           // sentada a su lado
     box(g, 0.34, 0.04, 0.26, tex.solid(0xc8a060), 1.45, 0.78, 0.3);                  // libro
     const lampBase = box(g, 0.05, 1.2, 0.05, tex.metal(0x4a4640), 2.4, 0, -0.6), shade = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.3, 0.32, 6), mat(tex.solid(0xe8d098), { emissive: 0xa07830 })); shade.position.set(2.4, 1.32, -0.6); g.add(shade);
     box(g, 0.8, 0.5, 0.6, tex.wood(0x6b4a32), 2.4, 0, -0.6, { tile: 1 }); lampBase.position.y += 0.5; shade.position.y += 0.5;
     z.light(2.2, 1.9, -0.4, 0xffb860, 8, 1.7, 0.04);
-    return { ambient: 0x1a1c30, sun: 0x000000, fog: 0x05050e, fogNear: 6, fogFar: 16, cam(t) { const a = Math.sin(t * 0.18) * 0.35; return [Math.sin(a) * 6 - 0.4, 2.6, Math.cos(a) * 6 + 0.8, 0.8, 0.8, -0.1]; } };
+    return { ambient: 0x1a1c30, sun: 0x000000, fog: 0x05050e, fogNear: 6, fogFar: 16, cam(t) { const a = Math.sin(t * 0.18) * 0.35; return [-3.0 + Math.sin(a) * 1.2, 3.4, 3.1 + Math.cos(a) * 0.6, 0.7, 0.85, -0.1]; } };
   },
   // literas: Teo arriba, Mim abajo con la linterna
   bunk(z, g, o) {
@@ -41,7 +41,7 @@ const SCENES = {
     box(g, 2.5, 0.12, 2.2, wood, 0, 0.35, 0); box(g, 2.5, 0.12, 2.2, wood, 0, 1.4, 0);
     box(g, 2.3, 0.14, 2.0, tex.cloth(0x4a2a5a), 0, 0.47, 0); box(g, 2.3, 0.14, 2.0, tex.cloth(0x2a3a6a), 0, 1.52, 0);
     box(g, 2.3, 0.04, 2.0, tex.cloth(0x6a5a8a), 0, 1.66, 0.2);
-    o.actor.root.position.set(0.3, 1.66, 0); o.actor.root.rotation.y = 0; o.actor.setState('lie'); o.actor.root.scale.setScalar(0.8);
+    o.actor.root.position.set(0.3, 1.66, 0.7); o.actor.root.rotation.y = 0; o.actor.snap('lie'); o.actor.root.scale.setScalar(0.8);
     o.ghost = buildGhost(); o.ghost.position.set(-0.4, 0.7, 0.3); o.ghost.rotation.y = 0.3; o.ghost.scale.setScalar(0.55); g.add(o.ghost);
     o.flash = z.light(-0.2, 1.1, 0.7, 0xfff2b0, 5, 1.6, 0);
     return { ambient: 0x14142a, sun: 0x000000, fog: 0x06060f, off: 0.2, fogNear: 5, fogFar: 14, cam(t) { return [Math.sin(t * 0.2) * 1.2 + 0.4, 1.9, 6.8, 0, 0.95, 0]; },

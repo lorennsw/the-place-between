@@ -3,7 +3,7 @@ import { shared, setLighting, setPointLights } from '../engine/PS1Material.js';
 import { buildWitch } from '../characters/Witch.js';
 
 // Retrato 3D del diálogo: el modelo se renderiza en baja resolución sobre un canvas transparente que sobresale del marco.
-const BUILD = { witch: () => { const g = buildWitch(); return { root: g, cam: { pos: [0.5, 1.4, 2.5], look: [0, 1.28, 0], fov: 30 }, yaw: 0.35 }; } };
+const BUILD = { witch: () => { const g = buildWitch(); return { root: g, cam: { pos: [0.15, 1.5, 2.2], look: [-0.12, 1.4, 0], fov: 30 }, yaw: 0.35 }; } };
 const RES = [62, 90];   // píxeles internos (se escala con nearest)
 export class Portrait3D {
   constructor(canvas, game) {
@@ -26,7 +26,7 @@ export class Portrait3D {
     // iluminación propia (luz cálida de tienda) y resolución propia; después se restaura la de la zona
     const prevRes = shared.uRes.value.clone();
     shared.uRes.value.copy(this.res);
-    setLighting({ ambient: 0x7a7692, sun: 0xb8a890, sunDir: [0.5, 0.7, 1], fog: 0x000000, fogNear: 60, fogFar: 120 });
+    setLighting({ ambient: 0x68647e, sun: 0x988a78, sunDir: [0.5, 0.7, 1], fog: 0x000000, fogNear: 60, fogFar: 120 });
     setPointLights([{ pos: new THREE.Vector3(1.4, 1.9 - 500, 2.2), color: 0xffc888, range: 9, intensity: 1.1 }], time);
     this.gl.render(this.scene, this.cam);
     shared.uRes.value.copy(prevRes);

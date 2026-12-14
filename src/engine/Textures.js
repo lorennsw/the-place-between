@@ -74,6 +74,19 @@ export const tex = {
     }, { repeat: false });
   },
   // cara fija para figuras: ojos / máscara
+  // cara de la bruja (Mr. Null): proyección plana frontal sobre la malla de la cara; 32x32
+  witchFace() {
+    return make('witchface', 32, 32, ({ px, R }) => {
+      noisy(px, R, 32, 32, 0xc09c84, 0.06);
+      px(0, 0, 0xb89880, 32, 2); px(0, 0, 0xb89880, 2, 32); px(30, 0, 0xb89880, 2, 32);                         // sombra en los bordes
+      px(7, 4, 0x4a4660, 8, 2); px(18, 4, 0x4a4660, 8, 2); px(6, 5, 0x4a4660, 2, 1); px(25, 5, 0x4a4660, 2, 1);   // cejas gruesas, caídas
+      px(8, 9, 0xf4f0e0, 6, 3); px(19, 9, 0xf4f0e0, 6, 3); px(10, 9, 0x1a1624, 3, 3); px(21, 9, 0x1a1624, 3, 3);   // ojos
+      px(10, 9, 0xffffff, 1, 1); px(21, 9, 0xffffff, 1, 1); px(8, 12, 0xa88878, 6, 1); px(19, 12, 0xa88878, 6, 1);  // brillo y ojeras
+      px(15, 10, 0xb08c78, 2, 9); px(14, 18, 0xc07868, 4, 2);                                                    // nariz y punta rojiza
+      px(11, 23, 0x6a3040, 10, 1); px(12, 24, 0x7a4050, 8, 1); px(10, 22, 0x6a3040, 1, 1); px(21, 22, 0x6a3040, 1, 1); // boca torcida
+      px(5, 17, 0xd09888, 4, 3); px(23, 17, 0xd09888, 4, 3);                                                     // mejillas
+    });
+  },
   face(kind) {
     return make('face' + kind, 16, 16, ({ px }) => {
       px(0, 0, 0xe9e2d0, 16, 16);

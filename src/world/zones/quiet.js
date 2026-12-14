@@ -25,7 +25,7 @@ export default {
       await g.examine(['Un dibujo hecho con lápices de colores, pegado con cinta. Un esqueleto y un fantasma cogidos de la mano. Un sol. Hierba.', 'Abajo, un nombre escrito con letra torpe: «T _ _ O». Está tachado en rojo, con mucha fuerza, como por alguien que se arrepintió.']);
       await g.giveMemory('mem_drawing'); g.secrets.discover('s_quiet'); } });
     // puerta de salida
-    doorFrame(zone, -4.0, 1.6, { w: 1.2, h: 2.3, rotY: Math.PI / 2, light: 0x2a2038, closed: false });
+    doorFrame(zone, -4.0, 1.6, { w: 1.2, h: 2.3, rotY: Math.PI / 2, light: 0x2a2038, closed: false, onWall: true });
     zone.trigger({ id: 'exit_quiet', x0: -5.4, x1: -3.8, z0: 0.6, z1: 2.6, fn: async (g) => { g.audio.sfx('door'); await g.world.go('lobby', 'from_quiet'); } });
     zone.interact({ id: 'qt_sit', x: 0.2, z: 1.6, r: 1.4, prompt: 'Sentarse', act: async (g) => { await g.player.sitOn({ id: 'qt_chair', x: 0.2, z: 1.75, yaw: Math.PI, h: 0.47 }); await g.sleep(600); } });
     // el otro: un esqueleto de cuatro tonos de verde (sólo a partir de la segunda visita)

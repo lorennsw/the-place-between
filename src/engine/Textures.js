@@ -67,8 +67,11 @@ export const tex = {
     return make(`sign${text}${w}${h}${bg}${fg}`, w, h, ({ g, px }) => {
       px(0, 0, bg, w, h); if (border) { px(0, 0, fg, w, 1); px(0, h - 1, fg, w, 1); px(0, 0, fg, 1, h); px(w - 1, 0, fg, 1, h); }
       const tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h; const tg = tmp.getContext('2d');
-      tg.font = `${size}px VT323, monospace`; tg.fillStyle = '#fff'; tg.textAlign = 'center'; tg.textBaseline = 'middle';
-      const ls = lines || text.split('\n'); ls.forEach((l, i) => tg.fillText(l, w / 2, h / 2 + (i - (ls.length - 1) / 2) * (size * 0.9)));
+      tg.fillStyle = '#fff'; tg.textAlign = 'center'; tg.textBaseline = 'middle';
+      const ls = lines || text.split('\n'); let fs = size;   // ajustar el tamaño de letra para que ninguna línea se corte ni se salga
+      const fits = () => { tg.font = `${fs}px VT323, monospace`; return ls.every((l) => tg.measureText(l).width <= w - 6) && ls.length * fs * 0.9 <= h - 2; };
+      while (fs > 6 && !fits()) fs--; tg.font = `${fs}px VT323, monospace`;
+      ls.forEach((l, i) => tg.fillText(l, w / 2, h / 2 + (i - (ls.length - 1) / 2) * (fs * 0.9)));
       const d = tg.getImageData(0, 0, w, h).data;
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 110) px(x, y, fg);
     }, { repeat: false });

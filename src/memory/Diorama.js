@@ -44,7 +44,7 @@ const SCENES = {
     o.actor.root.position.set(0.3, 1.66, 0); o.actor.root.rotation.y = 0; o.actor.setState('lie'); o.actor.root.scale.setScalar(0.8);
     o.ghost = buildGhost(); o.ghost.position.set(-0.4, 0.7, 0.3); o.ghost.rotation.y = 0.3; o.ghost.scale.setScalar(0.55); g.add(o.ghost);
     o.flash = z.light(-0.2, 1.1, 0.7, 0xfff2b0, 5, 1.6, 0);
-    return { ambient: 0x14142a, sun: 0x000000, fog: 0x06060f, off: 0.8, fogNear: 5, fogFar: 14, cam(t) { return [Math.sin(t * 0.2) * 1.2 + 0.4, 1.9, 6.8, 0, 0.95, 0]; },
+    return { ambient: 0x14142a, sun: 0x000000, fog: 0x06060f, off: 0.2, fogNear: 5, fogFar: 14, cam(t) { return [Math.sin(t * 0.2) * 1.2 + 0.4, 1.9, 6.8, 0, 0.95, 0]; },
       tick(t) { o.flash.intensity = Math.sin(t * 2.2) > -0.35 ? 1.6 : 0.05; o.ghost.position.y = 0.72 + Math.sin(t * 1.3) * 0.05; } };
   },
   // Pip cuenta el cuento: el libro abierto con luz cálida, el esqueleto sentado escuchando
@@ -79,7 +79,7 @@ const SCENES = {
 };
 
 export class Diorama {
-  constructor(game) { this.game = game; this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.1, 60); this.t = 0; }
+  constructor(game) { this.game = game; this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 60); this.t = 0; }
   async init(key) {
     const g = this.game, zone = new Zone(g, { id: 'memory' }); this.zone = zone; const grp = zone.group; this.scene.add(grp);
     const [gl, tx] = await Promise.all([loadSkeletonGLB(), loadSkeletonTexture('base')]);
@@ -90,6 +90,7 @@ export class Diorama {
   update(dt, time) {
     this.t += dt; this.actor.update(dt, 0); this.zone.update(dt, time); setLighting(this.env);
     this.env.tick?.(this.t);
-    const c = this.env.cam(this.t); this.camera.position.set(c[0], c[1], c[2]); this.camera.lookAt(c[3], c[4] - (this.env.off ?? 1.4), c[5]);   // el motivo queda en la mitad alta; el texto va abajo
+    const c = this.env.cam(this.t); const r = this.game.renderer; if (r.iw) this.camera.setViewOffset(r.iw, r.ih, 0, Math.round(r.ih * 0.17), r.iw, r.ih);   // la escena ocupa el 66 % superior; el texto va en su propio panel
+    this.camera.position.set(c[0], c[1], c[2]); this.camera.lookAt(c[3], c[4] - (this.env.off ?? 0.3), c[5]);   // el motivo queda en la mitad alta; el texto va abajo
   }
 }

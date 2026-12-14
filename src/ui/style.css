@@ -78,7 +78,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color:
 #memtitle { font-size: 24px; color: var(--acc); letter-spacing: 3px; }
 #memtext { font-size: 28px; max-width: 760px; min-height: 120px; text-align: center; line-height: 1.12; padding: 0 20px; }
 #memhint { font-size: 18px; color: var(--dim); animation: blink 1s steps(2) infinite; }
-#card { position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; pointer-events: auto; padding: 20px; }
+#card { z-index: 30; position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; pointer-events: auto; padding: 20px; }
 #card .t1 { font-size: 22px; color: var(--dim); letter-spacing: 3px; } #card .t2 { font-size: clamp(32px,5vw,60px); color: var(--acc); letter-spacing: 5px; } #card .t3 { font-size: 26px; max-width: 760px; line-height: 1.15; margin-top: 12px; }
 #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 #boot { position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 40px; letter-spacing: 6px; color: var(--acc); pointer-events: auto; z-index: 99; }

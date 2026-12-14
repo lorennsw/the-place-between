@@ -1,4 +1,7 @@
 import { drawPortrait } from './portraits.js';
+import { Portrait3D } from './Portrait3D.js';
+import { endCreditsLines } from '../core/credits.js';
+import { VERSION } from '../core/config.js';
 import { Diorama } from '../memory/Diorama.js';
 
 const $ = (id) => document.getElementById(id);
@@ -6,12 +9,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class DialogueUI {
   constructor(ui) {
-    this.ui = ui; this.box = $('dlg'); this.name = $('dlg-name'); this.text = $('dlg-text'); this.choices = $('dlg-choices'); this.more = $('dlg-more'); this.port = $('portrait');
+    this.ui = ui; this.box = $('dlg'); this.name = $('dlg-name'); this.text = $('dlg-text'); this.choices = $('dlg-choices'); this.more = $('dlg-more'); this.port = $('portrait'); this.port3d = new Portrait3D($('port3d'), ui.game);
     this.depth = 0; this.handler = null; this.mode = 'none'; this.skip = false; this.resolve = null;
     this.box.addEventListener('click', () => { if (this.mode === 'typing' || this.mode === 'wait') this.advance(); });
   }
   open() { if (this.depth++ === 0) { this.box.classList.remove('hidden'); this.handler = this.ui.game.input.push((e) => this.key(e), false); } }
-  close() { if (--this.depth <= 0) { this.depth = 0; this.box.classList.add('hidden'); if (this.handler) this.ui.game.input.pop(this.handler); this.handler = null; this.mode = 'none'; } }
+  close() { if (--this.depth <= 0) { this.depth = 0; this.box.classList.add('hidden'); this.port3d.show(null); if (this.handler) this.ui.game.input.pop(this.handler); this.handler = null; this.mode = 'none'; } }
   key(e) {
     const ok = ['KeyE', 'Enter', 'Space'].includes(e.code);
     if (this.mode === 'typing' && ok) this.skip = true;
@@ -22,11 +25,12 @@ export class DialogueUI {
     }
   }
   advance() { if (this.mode === 'typing') { this.skip = true; return; } if (this.mode === 'wait') { this.mode = 'none'; this.more.style.display = 'none'; this.ui.game.audio.sfx('select'); this.resolve?.(); } }
-  async say({ name, text, mood, portrait, color, voice }) {
+  async say({ name, text, mood, portrait, portrait3d, color, voice }) {
     this.choices.innerHTML = ''; this.more.style.display = 'none';
     this.box.classList.toggle('narr', !name); this.box.classList.toggle('noport', !portrait);
     this.name.textContent = name || ''; this.name.style.color = color || '#fff'; this.text.style.color = '';
-    if (portrait) drawPortrait(this.port, portrait, mood);
+    if (portrait && !portrait3d) drawPortrait(this.port, portrait, mood); else if (portrait3d) { const c = this.port.getContext('2d'); c.fillStyle = '#0c0a14'; c.fillRect(0, 0, 16, 16); }
+    this.port3d.show(portrait3d || null);
     this.text.textContent = ''; this.mode = 'typing'; this.skip = false;
     const speed = 42 * (this.ui.game.settings.textSpeed || 1); let i = 0, acc = 0, last = performance.now();
     await new Promise((res) => {
@@ -98,6 +102,17 @@ export class UI {
     this.cardEl.classList.remove('hidden');
     await new Promise((res) => { const h = this.game.input.push((e) => { if (['KeyE', 'Enter', 'Space', 'Escape'].includes(e.code)) { this.game.input.pop(h); res(); } }); this.cardEl.onclick = () => { this.game.input.pop(h); res(); }; });
     this.cardEl.classList.add('hidden');
+  }
+  // ---- créditos (menú CREDITS y tras el último capítulo): scroll lento; E/Enter/Esc/clic para saltar
+  async endCredits() {
+    const el = document.createElement('div'); el.id = 'credits'; const roll = document.createElement('div'); roll.className = 'roll';
+    for (const [t, k] of endCreditsLines(VERSION)) { const d = document.createElement('div'); d.className = 'c-' + k; d.textContent = t || ' '; roll.appendChild(d); }
+    el.appendChild(roll); const hint = document.createElement('div'); hint.className = 'c-hint'; hint.textContent = 'E / ENTER / ESC · SALTAR'; el.appendChild(hint); $('ui').appendChild(el);
+    await new Promise((res) => {
+      let done = false; const end = () => { if (done) return; done = true; this.game.input.pop(h); res(); };
+      const h = this.game.input.push((e) => { if (['KeyE', 'Enter', 'Space', 'Escape'].includes(e.code)) end(); }); el.onclick = end; roll.addEventListener('animationend', end);
+    });
+    el.remove();
   }
   // ---- escena de fragmento de memoria
   async memoryScene(mem) {

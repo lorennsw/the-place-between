@@ -33,7 +33,7 @@ export class TitleScreen extends MenuScreen {
       { label: 'CONTINUE', disabled: !hasSaves, action: () => g.continueGame() },
       { label: 'LOAD GAME', disabled: !hasSaves, action: () => ui.open(new SlotScreen(ui, 'load')) },
       { label: 'OPTIONS', action: () => ui.open(new OptionsScreen(ui)) },
-      { label: 'CREDITS', action: () => ui.open(new CreditsScreen(ui)) },
+      { label: 'CREDITS', action: () => ui.endCredits() },
     ];
     if (m.chaptersCompleted.length) items.push({ label: '▮ LA PUERTA', action: () => ui.open(new ArchiveScreen(ui)) });   // aparece tras completar un capítulo
     this.setMenu(items);
@@ -112,14 +112,6 @@ export class ControlsScreen extends Screen {
       const r = el('div', 'menu'); r.style.display = 'flex'; r.style.justifyContent = 'space-between'; r.style.gap = '30px'; r.style.fontSize = '26px'; r.append(el('span', '', k), el('span', '', v)); r.firstChild.style.color = 'var(--acc)'; this.panel.appendChild(r);
     }
     this.panel.appendChild(el('div', 'help', 'ESC · VOLVER'));
-  }
-  key(e) { if (['Escape', 'Enter', 'KeyE', 'Space'].includes(e.code)) { this.game.audio.sfx('back'); this.close(); } return true; }
-}
-export class CreditsScreen extends Screen {
-  constructor(ui) {
-    super(ui); this.box('CRÉDITOS', '640px');
-    const lines = ['THE PLACE BETWEEN — prototipo vertical v' + VERSION, '', 'Historia, diseño, código, arte y sonido: originales de este proyecto.', '', 'Protagonista: «PSX Low Poly Skeleton» por Puck (CC0) — puszke.itch.io', 'Fuente: VT323 por Peter Hull (SIL OFL 1.1)', 'Motor 3D: Three.js (MIT) · Empaquetado: Vite (MIT)', '', 'Audio: música y efectos PROVISIONALES generados', 'en tiempo real por síntesis WebAudio (originales).', 'No hay archivos de audio grabados todavía.'];
-    for (const l of lines) this.panel.appendChild(el('div', '', l || ' ')).style.fontSize = '24px'; this.panel.appendChild(el('div', 'help', 'ESC · VOLVER'));
   }
   key(e) { if (['Escape', 'Enter', 'KeyE', 'Space'].includes(e.code)) { this.game.audio.sfx('back'); this.close(); } return true; }
 }

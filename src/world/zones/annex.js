@@ -57,6 +57,6 @@ export default {
   },
   async enter(game) {
     const S = game.state; game.addJournal('places/annex');
-    if (!S.get('met_null')) { game.hint('Un comerciante de chaqué y máscara blanca ordena algo que no está.', 4500); }
+    if (!S.get('met_null')) { game.hint('Una comerciante con sombrero de bruja ordena algo que no está.', 4500); }
   },
 };

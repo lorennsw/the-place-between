@@ -76,7 +76,7 @@ export default {
   // secuencia de despertar (sólo en la primera visita de una partida nueva)
   async intro(game) {
     const S = game.state, p = game.player;
-    p.lock(true); p.actor.setState('lie'); p.setYaw(Math.PI); game.setFade(1);
+    game.setFade(1); p.lock(true); p.place(1.0, 0.5, Math.PI); p.setYaw(Math.PI); p.actor.snap('lie'); game.cameraRig.snap(p.pos);   // tumbado sobre la marca de la cama, ya en pose (sin verse de pie)
     await game.sleep(500); await game.fadeIn(2200); await game.sleep(1800);
     p.actor.setState('getup'); game.audio.sfx('sit'); await game.sleep(1800);
     p.actor.setState('idle'); await game.sleep(400); p.actor.play('examine', 2.4); await game.sleep(900);

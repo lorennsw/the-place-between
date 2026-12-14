@@ -38,6 +38,8 @@ export class SkeletonActor {
   // animación de un solo disparo que vuelve a idle
   play(s, secs = 0.8) { this.oneShot = { s, t: secs }; this.setState(s); }
   lookAt(yawRel) { this.lookGoal = THREE.MathUtils.clamp(yawRel, -1.0, 1.0); }
+  // fija la pose al instante (sin transición desde la anterior)
+  snap(s) { this.setState(s); this.update(0); for (const n of JOINTS) this.cur[n] = [...this.tgt[n]]; this.curBodyRX = this.tgtBodyRX; this.curBodyY = this.tgtBodyY; this.curHipDY = this.tgtHipDY; this.update(0); }
   get busy() { return !!this.oneShot; }
 
   update(dt, speed = 0) {

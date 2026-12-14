@@ -20,7 +20,7 @@ export class Player {
   setYaw(y) { this.yaw = y; this.sync(); }
   lock(v) { this.locked = v; if (v) this.vel.set(0, 0, 0); }
   get sitting() { return !!this.seat; }
-  sync() { this.actor.root.position.copy(this.pos); this.actor.root.rotation.y = this.yaw; this.shadow.position.set(this.pos.x, 0.025, this.pos.z); }
+  sync() { this.actor.root.position.copy(this.pos); if (this.seat) this.actor.root.position.y = (this.seat.h ?? 0.47) + 0.05 - 0.406; this.actor.root.rotation.y = this.yaw; this.shadow.position.set(this.pos.x, 0.025, this.pos.z); }
   async sitOn(seat) {
     // desplazamiento breve hasta el asiento, después pose sentada
     this.lock(true); this.actor.setState('idle');

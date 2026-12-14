@@ -26,11 +26,11 @@ export default {
     for (const [a, b] of [[-8, -4.6], [4.6, 8]]) { seg(a, b, 0, 1.1); seg(a, b, 2.9, 4.4); }
     seg(-2.2, 2.2, 3.4, 4.4);
     seg(-2.2, -1.0, 0, 3.4); seg(1.0, 2.2, 0, 3.4);   // flancos: la Puerta Flotante queda enmarcada en el muro, no suelta en un agujero
-    zone.collide(0, -10.6, 28, 0.8);
-    zone.box({ x: -W, z: -0.6, w: 0.4, d: 19.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false }); zone.collide(-13.9, -0.6, 0.8, 21);
+    zone.collide(0, -10.4, 28, 0.8);
+    zone.box({ x: -W, z: -0.6, w: 0.4, d: 19.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false }); zone.collide(-13.4, -0.6, 0.8, 21);
     zone.box({ x: W, z: -6.5, w: 0.4, d: 7.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false }); zone.box({ x: W, z: 4.5, w: 0.4, d: 9.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false });
     zone.box({ x: W, z: -1.5, w: 0.4, d: 2.6, h: 0.3, y: 1.5, map: wallpaper, tile: 2.2, collide: false });
-    zone.collide(13.9, -6.5, 0.8, 7.4); zone.collide(13.9, 4.5, 0.8, 9.4);
+    zone.collide(13.4, -6.5, 0.8, 7.4); zone.collide(13.4, 4.5, 0.8, 9.4);
     for (const [x0, x1] of [[-13, -8], [-4.6, -2.2], [2.2, 4.6], [8, 13]]) zone.box({ x: (x0 + x1) / 2, z: N + 0.24, w: x1 - x0, d: 0.1, h: 1.1, map: wood, tile: 1.5, collide: false });
     zone.box({ x: -W + 0.24, z: -0.6, w: 0.1, d: 19, h: 1.1, map: wood, tile: 1.5, collide: false });
     // --- vacío exterior visible por las ventanas
@@ -145,7 +145,9 @@ export default {
     });
     const gerald = new NPC({ id: 'gerald', name: 'GERALD', kind: 'stool', x: -1.2, z: 0.9, yaw: Math.PI, convId: 'gerald', voice: { pitch: 170, wave: 'sawtooth' }, shadow: 0.4, face: false });
     zone.addNpc(gerald, 0.8); zone.interact({ id: 'npc_gerald', target: gerald.root.position, r: 1.9, prompt: 'Hablar con Gerald', act: (g) => g.talk('gerald') });
-    zone.listen('sit_gerald', async () => { S.set('sat_gerald', 1); await game.player.sitOn({ id: 'gerald', x: -1.2, z: 0.85, yaw: Math.PI, h: 0.7 }); game.audio.sfx('creak'); game.bark(gerald.root, '¡¡MI PUESTO!!'); game.secrets.discover('s_gerald'); });
+    const geraldBack = (v) => gerald.root.traverse((o) => { if (o.name === 'stool_back') o.visible = v; });   // sentado en él, no se le ve el respaldo (taparía al esqueleto)
+    zone.onStand = (g, seat) => { if (seat === 'gerald') geraldBack(true); };
+    zone.listen('sit_gerald', async () => { S.set('sat_gerald', 1); geraldBack(false); await game.player.sitOn({ id: 'gerald', x: -1.2, z: 0.9, yaw: Math.PI, h: 0.8 }); game.audio.sfx('creak'); game.bark(gerald.root, '¡¡MI PUESTO!!'); game.secrets.discover('s_gerald'); });
     // La Alta: aparece fuera, lejos; cada visita está más cerca
     const tall = new NPC({ id: 'tall', name: 'LA ALTA', kind: 'tall', x: 0, z: -22, shadow: 0.5, bob: 0.05 }); tall.faceRange = 99;
     const visit = Math.min(Math.max((S.visits.lobby || 1) - 1, 0), TALL_SPOTS.length - 1);

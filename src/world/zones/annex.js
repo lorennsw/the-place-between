@@ -14,11 +14,11 @@ export default {
     const S = game.state, wp = tex.wallpaper(0x7a5468, 0x6a4658), wood = tex.wood(0x6b4a32);
     zone.floor({ w: 16, d: 11, x: 0, z: -0.5, map: tex.wood(0x7a5638), tile: 2, seg: 1.5 });
     zone.box({ x: 0, z: -0.5, w: 16, d: 11, h: 0.8, y: -0.83, map: tex.void(0x1c1a26), collide: false });
-    zone.box({ x: 0, z: -6.2, w: 16.4, d: 0.4, h: 4.2, map: wp, tile: 2.2, collide: false }); zone.collide(0, -6.6, 17.5, 0.8);
+    zone.box({ x: 0, z: -6.2, w: 16.4, d: 0.4, h: 4.2, map: wp, tile: 2.2, collide: false }); zone.collide(0, -6.4, 17.5, 0.8);
     zone.box({ x: -8.2, z: -4.1, w: 0.4, d: 4.2, h: 1.5, map: wp, tile: 2.2, collide: false }); zone.box({ x: -8.2, z: 3.2, w: 0.4, d: 4.8, h: 1.5, map: wp, tile: 2.2, collide: false });
     doorFrame(zone, -8.2, -1, { w: 2.4, h: 2.3, rotY: Math.PI / 2, light: 0x3a3c60, wood: 0x4a3426, closed: false });   // salida al Vestíbulo
-    zone.collide(-8.9, -4.1, 0.8, 4.2); zone.collide(-8.9, 3.2, 0.8, 4.8);
-    zone.box({ x: 8.2, z: -0.5, w: 0.4, d: 11, h: 1.5, map: wp, tile: 2.2, collide: false }); zone.collide(8.9, -0.5, 0.8, 11.5); zone.collide(0, 5.4, 17.5, 0.8);
+    zone.collide(-8.4, -4.1, 0.8, 4.2); zone.collide(-8.4, 3.2, 0.8, 4.8);
+    zone.box({ x: 8.2, z: -0.5, w: 0.4, d: 11, h: 1.5, map: wp, tile: 2.2, collide: false }); zone.collide(8.4, -0.5, 0.8, 11.5); zone.collide(0, 5.4, 17.5, 0.8);
     zone.floor({ w: 5, d: 3.2, x: 3.5, z: -1.2, y: 0.03, map: tex.cloth(0x3a2a52), tile: 1.5 });
     // mostrador de MR. NULL
     desk(zone, 3.5, -1.3, 5.4, 1.1, 1.05, 0x4a3426);

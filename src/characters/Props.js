@@ -26,7 +26,9 @@ export function buildStool() {
   const f = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.5), face); f.position.set(0, 1.02, 0.36); g.add(f);   // cara en un respaldo plano
   g.add(bx(0.7, 0.5, 0.06, wood, 0, 0.76, 0.33));
   const tie = bx(0.1, 0.34, 0.03, M(tex.solid(0x7a2230)), 0, 0.3, 0.38); g.add(tie);   // corbata
-  f.position.z = 0.365; return g;
+  f.position.z = 0.365; f.name = 'stool_back';
+  g.traverse((o) => { if (o !== g && (o === f || (o.isMesh && o.position.z > 0.3))) o.name = 'stool_back'; });   // respaldo, cara y corbata: se ocultan cuando alguien se sienta
+  return g;
 }
 // MR. NULL: comerciante de chaqué, sombrero de copa y máscara en blanco con ∅ (la cara se lee con un símbolo)
 export function buildNull() {

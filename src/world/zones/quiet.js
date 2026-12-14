@@ -14,9 +14,9 @@ export default {
     const S = game.state, white = tex.plaster(0xc8c9d0);
     zone.floor({ w: 8, d: 8, map: tex.tiles(0xcfd0d6, 0xc0c1c8, 0x9a9ba4), tile: 2, seg: 1.5 });
     zone.box({ x: 0, z: 0, w: 8, d: 8, h: 0.6, y: -0.63, map: white, collide: false });
-    zone.box({ x: 0, z: -4.2, w: 8.8, d: 0.4, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(0, -4.6, 9, 0.8);
-    zone.box({ x: -4.2, z: 0, w: 0.4, d: 8, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(-4.6, 0, 0.8, 9);
-    zone.box({ x: 4.2, z: 0, w: 0.4, d: 8, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(4.6, 0, 0.8, 9); zone.collide(0, 4.6, 9, 0.8);
+    zone.box({ x: 0, z: -4.2, w: 8.8, d: 0.4, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(0, -4.4, 9, 0.8);
+    zone.box({ x: -4.2, z: 0, w: 0.4, d: 8, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(-4.4, 0, 0.8, 9);
+    zone.box({ x: 4.2, z: 0, w: 0.4, d: 8, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(4.4, 0, 0.8, 9); zone.collide(0, 4.4, 9, 0.8);
     chair(zone, 0.2, 1.6, Math.PI, { wood: 0xd8d0c0 });
     // el dibujo
     zone.panel({ x: 0, y: 1.9, z: -3.98, w: 1.6, h: 1.6, map: tex.drawing(), unlit: false });

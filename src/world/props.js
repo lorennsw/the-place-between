@@ -46,7 +46,10 @@ export function doorFrame(zone, x, z, { w = 1.5, h = 2.6, light = 0xfff0c8, rotY
   part(zone, g, 0.16, h, 0.3, -w / 2, 0, 0, t); part(zone, g, 0.16, h, 0.3, w / 2, 0, 0, t); part(zone, g, w + 0.32, 0.18, 0.3, 0, h, 0, t);
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(null, { color: light, unlit: true })); glow.position.set(0, h / 2, -0.02); g.add(glow);
   let leaf = null;
-  if (closed) { leaf = part(zone, g, w - 0.05, h - 0.04, 0.08, 0, 0.02, 0.06, tex.wood(0x5d4030)); part(zone, g, 0.08, 0.08, 0.12, w / 2 - 0.2, 1.2, 0.12, tex.metal(0xb89a50)); }
+  if (closed) {   // la hoja cuelga de un pivote en la bisagra (borde izquierdo), no de su centro
+    leaf = new THREE.Group(); leaf.position.set(-w / 2 + 0.02, 0, 0.06); g.add(leaf); const lw = w - 0.05;
+    part(zone, leaf, lw, h - 0.04, 0.08, lw / 2, 0.02, 0, tex.wood(0x5d4030)); part(zone, leaf, 0.08, 0.08, 0.12, lw - 0.18, 1.2, 0.06, tex.metal(0xb89a50));
+  }
   zone.add(g); g.userData.leaf = leaf; g.userData.glow = glow; return g;
 }
 export function floatingDebris(zone, n, rx, rz, ry = [1, 8], colors = [0x6a6e78, 0x8a8a7a, 0x4a4658], seed = 1) {

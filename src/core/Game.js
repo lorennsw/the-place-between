@@ -127,7 +127,8 @@ export class Game {
   frame(now) {
     const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.time += dt;
     try {
-      if (this.mode === 'title') { this.titleScene.update(dt, this.time); this.renderer.render(this.titleScene.scene, this.titleScene.camera, dt, this.time); }
+      if (this.diorama) { this.diorama.update(dt, this.time); this.renderer.render(this.diorama.scene, this.diorama.camera, dt, this.time); }
+      else if (this.mode === 'title') { this.titleScene.update(dt, this.time); this.renderer.render(this.titleScene.scene, this.titleScene.camera, dt, this.time); }
       else if (this.mode === 'play') {
         this.updatePlay(dt); this.renderer.render(this.world.scene, this.cameraRig.cam, dt, this.time);
         const cv = this.renderer.canvas; this.ui.updateBarks(this.cameraRig.cam, cv.clientWidth, cv.clientHeight);

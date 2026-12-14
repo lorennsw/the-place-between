@@ -1,5 +1,5 @@
 import { drawPortrait } from './portraits.js';
-import { paintMemory } from '../memory/MemoryScene.js';
+import { Diorama } from '../memory/Diorama.js';
 
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -101,8 +101,8 @@ export class UI {
   }
   // ---- escena de fragmento de memoria
   async memoryScene(mem) {
-    const el = $('memscene'), cv = $('memcv'), tt = $('memtitle'), tx = $('memtext'); el.classList.remove('hidden'); tt.textContent = '✦ FRAGMENTO DE MEMORIA · ' + mem.title.toUpperCase();
-    let alive = true; const t0 = performance.now(); const loop = () => { if (!alive) return; paintMemory(cv, mem.scene, (performance.now() - t0) / 1000); requestAnimationFrame(loop); }; loop();
+    const el = $('memscene'), tt = $('memtitle'), tx = $('memtext'); el.classList.remove('hidden'); tt.textContent = '✦ FRAGMENTO DE MEMORIA · ' + mem.title.toUpperCase();
+    const dio = new Diorama(this.game); await dio.init(mem.scene); this.game.diorama = dio; $('ui').classList.add('inmem');
     for (const line of mem.lines) {
       tx.textContent = ''; let i = 0, skip = false;
       const h = this.game.input.push((e) => { if (['KeyE', 'Enter', 'Space'].includes(e.code)) skip = true; });
@@ -112,6 +112,6 @@ export class UI {
       await new Promise((res) => { this.game.input.pop(h); const h2 = this.game.input.push((e) => { if (['KeyE', 'Enter', 'Space'].includes(e.code)) { this.game.input.pop(h2); res(); } }); el.onclick = () => { this.game.input.pop(h2); res(); }; });
       this.game.audio.sfx('select');
     }
-    alive = false; el.classList.add('hidden');
+    this.game.diorama = null; $('ui').classList.remove('inmem'); this.game.world?.zone?.applyLighting?.(); el.classList.add('hidden');
   }
 }

@@ -25,6 +25,7 @@ export default {
     seg(-13.4, -8, 0, 4.4); seg(-4.6, -2.2, 0, 4.4); seg(2.2, 4.6, 0, 4.4); seg(8, 13.4, 0, 4.4);
     for (const [a, b] of [[-8, -4.6], [4.6, 8]]) { seg(a, b, 0, 1.1); seg(a, b, 2.9, 4.4); }
     seg(-2.2, 2.2, 3.4, 4.4);
+    seg(-2.2, -1.0, 0, 3.4); seg(1.0, 2.2, 0, 3.4);   // flancos: la Puerta Flotante queda enmarcada en el muro, no suelta en un agujero
     zone.collide(0, -10.6, 28, 0.8);
     zone.box({ x: -W, z: -0.6, w: 0.4, d: 19.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false }); zone.collide(-13.9, -0.6, 0.8, 21);
     zone.box({ x: W, z: -6.5, w: 0.4, d: 7.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false }); zone.box({ x: W, z: 4.5, w: 0.4, d: 9.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false });

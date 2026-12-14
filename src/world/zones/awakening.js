@@ -22,12 +22,12 @@ export default {
     const lamp = lampStand(zone, 3.2, -0.6);
     const lampLight = zone.light(3.2, 1.7, -0.6, 0xffd9a0, 8, 0, 0.12);
     const door = doorFrame(zone, 0, -3.6, { w: 1.5, h: 2.6, light: 0xfff0c8 });
-    const openDoor = (instant) => { if (door.userData.leaf) { door.userData.leaf.userData.open = true; if (instant) door.userData.leaf.rotation.y = -1.2; } };
+    const openDoor = (instant) => { if (door.userData.leaf) { door.userData.leaf.userData.open = true; if (instant) door.userData.leaf.rotation.y = -1.45; } };
     zone.collide(0, -3.6, 1.9, 0.5);
     zone.litLamp = (instant) => { lampLight.intensity = 1; lamp.userData.shade.material = mat(tex.solid(0xe8d6a8), { emissive: 0xa07838 }); openDoor(instant); };
     if (S.hasMemory('mem_lamp')) zone.litLamp(true);
     zone.onUpdate((dt) => {
-      const l = door.userData.leaf; if (l?.userData.open) { l.rotation.y += (-1.2 - l.rotation.y) * (1 - Math.exp(-2 * dt)); }
+      const l = door.userData.leaf; if (l?.userData.open) { l.rotation.y += (-1.45 - l.rotation.y) * (1 - Math.exp(-2 * dt)); }
     });
     // botón (aparece al levantarte de la silla por segunda vez)
     const btn = mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 8), mat(tex.solid(0xf0ecdc), { emissive: 0x303028 }), -2.4, 0.03, 1.5); zone.add(btn);

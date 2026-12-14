@@ -72,8 +72,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color:
 .list .item { padding: 0 10px; font-size: 25px; cursor: pointer; border: 2px solid transparent; }
 .list .item.sel { background: var(--sel); border-color: var(--edge2); color: #fff; }
 .contra { color: #ff9a8a; font-size: 21px; }
-#memscene { position: absolute; inset: 0; background: #000; pointer-events: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
-#memcv { width: min(640px, 80vw); height: auto; aspect-ratio: 160/100; image-rendering: pixelated; border: 3px solid var(--edge2); }
+#memscene { position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.88) 78%); justify-content: flex-end; padding-bottom: 26px; box-sizing: border-box; pointer-events: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
 #memtitle { font-size: 24px; color: var(--acc); letter-spacing: 3px; }
 #memtext { font-size: 28px; max-width: 760px; min-height: 120px; text-align: center; line-height: 1.12; padding: 0 20px; }
 #memhint { font-size: 18px; color: var(--dim); animation: blink 1s steps(2) infinite; }
@@ -83,3 +82,5 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color:
 #boot { position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 40px; letter-spacing: 6px; color: var(--acc); pointer-events: auto; z-index: 99; }
 #boot .sub { font-size: 20px; color: var(--dim); margin-top: 8px; letter-spacing: 2px; }
 @media (max-width: 700px) { html, body { font-size: 20px; } .split { flex-direction: column; } .desc { width: 100%; } }
+
+#ui.inmem #hint, #ui.inmem #prompt, #ui.inmem #zonecard, #ui.inmem #toasts, #ui.inmem #barks { display: none !important; }

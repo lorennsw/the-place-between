@@ -85,7 +85,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color:
 #boot .sub { font-size: 20px; color: var(--dim); margin-top: 8px; letter-spacing: 2px; }
 @media (max-width: 700px) { html, body { font-size: 20px; } .split { flex-direction: column; } .desc { width: 100%; } }
 
-#ui.inmem #hint, #ui.inmem #prompt, #ui.inmem #zonecard, #ui.inmem #toasts, #ui.inmem #barks { display: none !important; }
+#ui.inmem #hint, #ui.inmem #prompt, #ui.inmem #zonecard, #ui.inmem #toasts, #ui.inmem #barks, #ui.inmem #screens, #ui.inmem #dlg { display: none !important; }   /* el Diario y demás pantallas se ocultan mientras dura el recuerdo; vuelven al terminar */
 
 /* créditos */
 #credits { position: absolute; inset: 0; background: #000; overflow: hidden; pointer-events: auto; z-index: 50; }

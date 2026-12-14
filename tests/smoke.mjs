@@ -9,11 +9,11 @@ try { ({ chromium } = require('playwright')); } catch {
   ({ chromium } = require(require.resolve('playwright', { paths: [execSync('npm root -g').toString().trim()] })));
 }
 const PORT = 4173 + Math.floor(Math.random() * 500);
-const srv = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+const srv = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore', detached: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let fails = 0; const ok = (c, m) => { console.log((c ? 'OK   ' : 'FAIL ') + m); if (!c) fails++; };
 try {
-  await sleep(2500);
+  for (let i = 0; i < 60; i++) { try { if ((await fetch(`http://localhost:${PORT}/`)).ok) break; } catch {} await sleep(500); }   // esperar a que vite preview responda
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 960, height: 600 } });
   const errors = [];
@@ -22,7 +22,7 @@ try {
   await p.goto(`http://localhost:${PORT}/`);
   await p.waitForFunction(() => window.__game?.mode === 'title', null, { timeout: 30000 });
   ok(true, 'título cargado');
-  await p.keyboard.press('Enter'); await sleep(900); await p.keyboard.press('Enter');
+  await sleep(1500); await p.keyboard.press('Enter'); await sleep(1200); await p.keyboard.press('Enter');
   await p.waitForFunction(() => window.__game.mode === 'play', null, { timeout: 20000 });
   ok(true, 'partida nueva en modo play');
   await sleep(3000);
@@ -45,10 +45,10 @@ try {
   }));
   ok(await ev('__game.saves.read(1).then(r=>!!r.data&&r.recovered===true)'), 'ranura corrupta recuperada desde copia');
   await p.evaluate(() => { setTimeout(() => { __game.state.set('marker', 0); __game.loadGame(1); }, 0); });
-  await sleep(2500);
+  await p.waitForFunction(() => window.__game.state.vars.marker === 7, null, { timeout: 15000 }).catch(() => {});
   ok(await ev('__game.state.vars.marker===7&&__game.state.items.includes("button")'), 'carga restaura estado');
   ok(errors.length === 0, 'sin errores de consola' + (errors.length ? ': ' + errors.join(' | ') : ''));
   await b.close();
 } catch (e) { console.error(e); fails++; }
-srv.kill();
+try { process.kill(-srv.pid); } catch { srv.kill(); }   // matar el grupo: npx deja un proceso hijo vivo
 process.exit(fails ? 1 : 0);

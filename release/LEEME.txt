@@ -1,0 +1,5 @@
+THE PLACE BETWEEN - version de prueba
+1) Copia esta carpeta (INICIAR-JUEGO.bat + carpeta "juego") a tu escritorio.
+2) Doble clic en INICIAR-JUEGO.bat. Se abre el navegador en http://localhost:8123
+3) Necesitas Python o Node.js instalado (el .bat usa el que encuentre).
+Controles: WASD mover - Mayus correr - flechas izq/der girar camara - E interactuar - ESC pausa.

@@ -1,0 +1,5 @@
+{
+  "_comment": "Arquitectura para audio real. Añade aquí archivos .ogg/.mp3 de public/assets/audio/ y se usarán en lugar del sintetizador provisional. Vacío = todo el audio es síntesis procedural provisional.",
+  "music": {},
+  "sfx": {}
+}

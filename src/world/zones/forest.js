@@ -9,17 +9,41 @@ import { spawnMim } from '../companions.js';
 // CAPÍTULO 2 — THE UPSIDE FOREST. El suelo es una copa; los árboles crecen hacia abajo. Tres zonas: El Claro Colgante · La Cañada del Revés · Casa de Doña Raíz.
 const LIGHT = { ambient: 0x6a8a78, sun: 0x8a9a70, sunDir: [0.3, 1, 0.4], fog: 0x0a1418, fogNear: 12, fogFar: 34 };
 
-// plataforma de copa flotante: suelo de hojas, faldón de tierra y muro invisible en el borde (con huecos opcionales para las salidas)
-function island(zone, { x = 0, z = 0, w, d, gaps = [] }) {
+// plataforma de copa flotante: suelo de hojas, faldón de tierra y un borde VISIBLE (seto de hojas, o valla de troncos en los lados `fence`) que también bloquea.
+// `gaps` = salidas por las que el borde se abre ({side:'x+'|'x-'|'z+'|'z-', a, b} en coordenadas del eje del lado); se marcan con dos postes con farol.
+function island(zone, { x = 0, z = 0, w, d, gaps = [], fence = [] }) {
   zone.floor({ x, z, w, d, map: tex.canopy(0x40603a), tile: 2, seg: 1.5 });
   zone.box({ x, z, w, d, h: 0.9, y: -0.93, map: tex.bark(0x3a2c22), tile: 1.5, collide: false });
-  const e = 0.4, T = 1.2;
-  const wall = (cx, cz, ww, dd, axis, gx) => {
-    const gp = gaps.filter((g) => g.side === axis); let lo = axis === 'x+' || axis === 'x-' ? cz - dd / 2 : cx - ww / 2, hi = axis === 'x+' || axis === 'x-' ? cz + dd / 2 : cx + ww / 2;
-    const segs = []; let cur = lo; for (const g of gp.sort((a, b) => a.a - b.a)) { if (g.a > cur) segs.push([cur, g.a]); cur = g.b; } if (cur < hi) segs.push([cur, hi]);
-    for (const [a, b] of segs) { if (axis === 'x+' || axis === 'x-') zone.collide(cx, (a + b) / 2, T, b - a); else zone.collide((a + b) / 2, cz, b - a, T); }
+  const hedgeMap = tex.canopy(0x2c4a2a), wood = tex.bark(0x4a3426);
+  let seed = Math.round(w * 7 + d * 13 + x * 3 + z * 5); const R = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const side = (id, along, c0, c1, edge, horizontal) => {   // along = coordenada fija del borde; c0..c1 = tramo a cubrir
+    const isFence = fence.includes(id), gp = gaps.filter((g) => g.side === id).sort((p, q) => p.a - q.a);
+    const segs = []; let cur = c0; for (const g of gp) { if (g.a > cur) segs.push([cur, g.a]); cur = g.b; } if (cur < c1) segs.push([cur, c1]);
+    const sgn = id.endsWith('+') ? 1 : -1, T = isFence ? 0.6 : 1.0, mid = edge + sgn * (isFence ? -0.15 : -0.05);   // el borde visible queda dentro de la isla
+    for (const [lo, hi] of segs) {
+      const len = hi - lo, cx = horizontal ? (lo + hi) / 2 : mid, cz = horizontal ? mid : (lo + hi) / 2;
+      const W = horizontal ? len : T, D = horizontal ? T : len;
+      zone.collide(cx, cz, W, D);
+      if (isFence) {   // valla de troncos: rail + postes cada ~1.6 m
+        const fx = horizontal ? (lo + hi) / 2 : edge + sgn * -0.3, fz = horizontal ? edge + sgn * -0.3 : (lo + hi) / 2;
+        zone.box({ x: fx, z: fz, w: horizontal ? len : 0.12, d: horizontal ? 0.12 : len, h: 0.1, y: 0.75, map: wood, tile: 1, collide: false });
+        zone.box({ x: fx, z: fz, w: horizontal ? len : 0.1, d: horizontal ? 0.1 : len, h: 0.08, y: 0.38, map: wood, tile: 1, collide: false });
+        for (let t = lo; t <= hi + 0.01; t += Math.max(1, len / Math.ceil(len / 1.6))) zone.box({ x: horizontal ? t : fx, z: horizontal ? fz : t, w: 0.2, d: 0.2, h: 1.0, map: wood, tile: 1, collide: false });
+      } else {         // seto de hojas con matas más altas
+        zone.box({ x: cx, z: cz, w: W, d: D, h: 1.15, map: hedgeMap, tile: 1.2, collide: false });
+        for (let t = lo + 0.4; t < hi - 0.3; t += 0.9 + R() * 1.4) { const hh = 0.5 + R() * 0.7, bw = 0.7 + R() * 0.5; zone.box({ x: horizontal ? t : cx, z: horizontal ? cz : t, w: bw, d: bw, h: hh, y: 1.1, map: hedgeMap, tile: 1, collide: false }); }
+      }
+    }
+    for (const g of gp) for (const e of [g.a, g.b]) {   // postes con farol a cada lado de la salida
+      const px = horizontal ? e : edge + sgn * -0.2, pz = horizontal ? edge + sgn * -0.2 : e;
+      zone.box({ x: px, z: pz, w: 0.3, d: 0.3, h: 1.9, map: wood, tile: 1, collide: false });
+      zone.box({ x: px, z: pz, w: 0.22, d: 0.22, h: 0.26, y: 1.9, map: tex.solid(0xf0d890), emissive: 0x806020, collide: false });
+      zone.light(px, 2.2, pz, 0xffd890, 4, 0.8, 0.12);
+    }
   };
-  wall(x + w / 2 + e, z, T, d + 2 * e, 'x+'); wall(x - w / 2 - e, z, T, d + 2 * e, 'x-'); wall(x, z - d / 2 - e, w + 2 * e, T, 'z-'); wall(x, z + d / 2 + e, w + 2 * e, T, 'z+');
+  const xe = w / 2, ze = d / 2;
+  side('x+', x + xe, z - ze - 0.5, z + ze + 0.5, x + xe, false); side('x-', x - xe, z - ze - 0.5, z + ze + 0.5, x - xe, false);
+  side('z-', z - ze, x - xe + 0.45, x + xe - 0.45, z - ze, true); side('z+', z + ze, x - xe + 0.45, x + xe - 0.45, z + ze, true);
 }
 function tree(zone, x, z, seed = 1, h = 3.2) { const t = buildUpsideTree(h, seed); t.position.set(x, 0, z); zone.add(t); zone.collide(x, z, 0.8, 0.8); return t; }
 function fireflies(zone, n, w, d, cx = 0, cz = 0) {
@@ -70,7 +94,7 @@ export const glade = {
     // el caracol avanza tan despacio que parece quieto, pero siempre llega antes: se va acercando a la salida
     zone.onUpdate((dt) => { if (sn.root.position.x < 4.6) sn.root.position.x += dt * 0.01; });
     const mim = spawnMim(zone, game, game.player.pos.x + 1.2, game.player.pos.z + 1); mim.setVisible(!!S.get('met_mim')); zone.mimSays = (t) => game.bark(mim.root, t);
-    zone.trigger({ id: 'to_ravine', x0: 8.0, x1: 10, z0: -1.8, z1: 1.8, fn: async (g) => { await g.world.go('ravine', 'from_glade'); } });
+    zone.trigger({ id: 'to_ravine', x0: 7.9, x1: 10, z0: -1.8, z1: 1.8, fn: async (g) => { await g.world.go('ravine', 'from_glade'); } });
   },
   async enter(game, from) {
     const S = game.state;
@@ -89,8 +113,8 @@ export const ravine = {
   spawns: { default: [-7.4, 0, Math.PI / 2], from_glade: [-7.4, 0, Math.PI / 2], from_root: [8.6, 0, -Math.PI / 2] },
   build(zone, game) {
     const S = game.state;
-    island(zone, { x: -4.6, w: 9.2, d: 10, gaps: [{ side: 'x-', a: -1.8, b: 1.8 }, { side: 'x+', a: -0.8, b: 0.8 }] });
-    island(zone, { x: 7.1, w: 6.6, d: 10, gaps: [{ side: 'x+', a: -1.8, b: 1.8 }, { side: 'x-', a: -0.8, b: 0.8 }] });
+    island(zone, { x: -4.6, w: 9.2, d: 10, gaps: [{ side: 'x-', a: -1.8, b: 1.8 }, { side: 'x+', a: -0.8, b: 0.8 }], fence: ['x+'] });
+    island(zone, { x: 7.1, w: 6.6, d: 10, gaps: [{ side: 'x+', a: -1.8, b: 1.8 }, { side: 'x-', a: -0.8, b: 0.8 }], fence: ['x-'] });
     floatingDebris(zone, 30, 11, 6, [-3, 5], [0x3a4a3a, 0x5a4a3a, 0x2a3a30], 5);
     for (const [x, z, s] of [[-8, -4.2, 3], [-7.6, 4.2, 4], [-1.6, -4.4, 5], [9.2, -4.2, 6], [9.2, 4.2, 7]]) tree(zone, x, z, s, 2.6);
     fireflies(zone, 10, 8, 9, -4.6, 0);
@@ -132,7 +156,7 @@ export const ravine = {
     const mim = spawnMim(zone, game, game.player.pos.x + 1.2, game.player.pos.z + 1); mim.setVisible(!!S.get('met_mim')); zone.mimSays = (t) => game.bark(mim.root, t);
     sign(zone, -7.2, -1.5, 'TRES CUERVOS.\nUNA PISTA VERAZ.', 0, 1.1);
     zone.trigger({ id: 'to_glade', x0: -10.4, x1: -8.6, z0: -1.8, z1: 1.8, fn: async (g) => { await g.world.go('glade', 'from_ravine'); } });
-    zone.trigger({ id: 'to_root', x0: 10.6, x1: 12, z0: -1.8, z1: 1.8, fn: async (g) => { await g.world.go('root', 'from_ravine'); } });
+    zone.trigger({ id: 'to_root', x0: 9.9, x1: 12, z0: -1.8, z1: 1.8, fn: async (g) => { await g.world.go('root', 'from_ravine'); } });
   },
   async enter(game, from, prev) { if (!game.state.get('met_crows')) { game.state.set('met_crows', 1); game.mimSaysSoon(1.5, 'Eso son cuervos. Cuelgan boca abajo. Eso significa que son sinceros... o que tienen mucho calor en la cabeza.'); } },
 };
@@ -168,7 +192,7 @@ export const rootHouse = {
     zone.onUpdate(() => { if (tall.visible && S.get('root_solved')) tall.setVisible(false); if (!tall.visible && !S.get('root_solved') && S.get('bridge_done') && !S.get('tall_seen2')) { /* se mantiene oculta hasta entrar */ } });
     zone.tall2 = tall;
     const mim = spawnMim(zone, game, game.player.pos.x + 1.2, game.player.pos.z + 1); mim.setVisible(!!S.get('met_mim')); zone.mimSays = (t) => game.bark(mim.root, t);
-    zone.trigger({ id: 'to_ravine2', x0: -8.6, x1: -7.2, z0: -1.8, z1: 1.8, fn: async (g) => { await g.world.go('ravine', 'from_root'); } });
+    zone.trigger({ id: 'to_ravine2', x0: -9.5, x1: -6.3, z0: -1.8, z1: 1.8, fn: async (g) => { await g.world.go('ravine', 'from_root'); } });
   },
   async enter(game, from) {
     const S = game.state, z = game.world.zone;

@@ -2,9 +2,9 @@ import * as THREE from 'three';
 // Cámara 3D inclinada (no ortográfica): perspectiva con pitch fijo ~52°, seguimiento suave, giro limitado con Q/E.
 export class CameraRig {
   constructor() {
-    this.cam = new THREE.PerspectiveCamera(48, 4 / 3, 0.1, 120);
+    this.cam = new THREE.PerspectiveCamera(32, 4 / 3, 0.1, 150);
     this.target = new THREE.Vector3(); this.pos = new THREE.Vector3();
-    this.yaw = 0; this.yawGoal = 0; this.pitch = THREE.MathUtils.degToRad(50); this.dist = 10.8; this.shakeT = 0; this.lead = new THREE.Vector3();
+    this.yaw = 0; this.yawGoal = 0; this.pitch = THREE.MathUtils.degToRad(50); this.dist = 16.2; this.shakeT = 0; this.lead = new THREE.Vector3();
     this.limit = THREE.MathUtils.degToRad(38);
   }
   snap(p) { this.target.copy(p); this._place(0, true); }

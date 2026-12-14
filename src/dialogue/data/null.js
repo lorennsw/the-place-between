@@ -9,7 +9,7 @@ export default {
         { t: 'Ah. Un cliente. Qué atrevimiento por su parte existir.', m: 'neutral' },
         { t: 'NULL & VACÍO, Sociedad Anónima. Anónima porque nadie quiere firmar.', m: 'neutral' },
         { t: 'Vendo objetos que no existen. Con garantía. La garantía tampoco existe, pero es de excelente calidad.', m: 'neutral' },
-        { t: '(La máscara blanca no se mueve al hablar. Cada frase llega con un segundo de retraso, como si se pronunciara a la vez en otro día.)', s: 'narr' },
+        { t: '(Su boca no se mueve al hablar. Cada frase llega con un segundo de retraso, como si se pronunciara a la vez en otro día.)', s: 'narr' },
       ],
       go: 'hub',
     },

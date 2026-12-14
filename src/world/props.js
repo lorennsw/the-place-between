@@ -41,8 +41,9 @@ export function plant(zone, x, z) {
   zone.add(g); zone.collide(x, z, 0.55, 0.55); return g;
 }
 // marco de puerta con hoja y resplandor tras ella
-export function doorFrame(zone, x, z, { w = 1.5, h = 2.6, light = 0xfff0c8, rotY = 0, wood = 0x4a3426, closed = true } = {}) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; const t = tex.wood(wood);
+export function doorFrame(zone, x, z, { w = 1.5, h = 2.6, light = 0xfff0c8, rotY = 0, wood = 0x4a3426, closed = true, onWall = false } = {}) {
+  const root = new THREE.Group(); root.position.set(x, 0, z); root.rotation.y = rotY; const t = tex.wood(wood);
+  const g = new THREE.Group(); if (onWall) g.position.z = 0.17; root.add(g);   // onWall: puerta pegada a un muro (cara del muro en z=0): sale por delante, no queda medio enterrada
   part(zone, g, 0.16, h, 0.3, -w / 2, 0, 0, t); part(zone, g, 0.16, h, 0.3, w / 2, 0, 0, t); part(zone, g, w + 0.32, 0.18, 0.3, 0, h, 0, t);
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(null, { color: light, unlit: true })); glow.position.set(0, h / 2, -0.02); g.add(glow);
   let leaf = null;
@@ -50,7 +51,11 @@ export function doorFrame(zone, x, z, { w = 1.5, h = 2.6, light = 0xfff0c8, rotY
     leaf = new THREE.Group(); leaf.position.set(-w / 2 + 0.02, 0, 0.06); g.add(leaf); const lw = w - 0.05;
     part(zone, leaf, lw, h - 0.04, 0.08, lw / 2, 0.02, 0, tex.wood(0x5d4030)); part(zone, leaf, 0.08, 0.08, 0.12, lw - 0.18, 1.2, 0.06, tex.metal(0xb89a50));
   }
-  zone.add(g); g.userData.leaf = leaf; g.userData.glow = glow; return g;
+  if (onWall) {   // umbral: alfombrilla delante de la puerta, para que se lea como puerta aunque se vea de canto
+    const W = w + 0.5, D = 1.1, c = Math.abs(Math.cos(rotY)), s = Math.abs(Math.sin(rotY));
+    zone.decal({ x: x + Math.sin(rotY) * 0.75, z: z + Math.cos(rotY) * 0.75, w: c * W + s * D, d: s * W + c * D, map: tex.solid(light === 0xeeeeee ? 0xcfcfd8 : wood), y: 0.035 });
+  }
+  zone.add(root); root.userData.leaf = leaf; root.userData.glow = glow; return root;
 }
 export function floatingDebris(zone, n, rx, rz, ry = [1, 8], colors = [0x6a6e78, 0x8a8a7a, 0x4a4658], seed = 1) {
   const items = []; let s = seed;

@@ -14,9 +14,9 @@ export default {
     const S = game.state, white = tex.plaster(0xc8c9d0);
     zone.floor({ w: 8, d: 8, map: tex.tiles(0xcfd0d6, 0xc0c1c8, 0x9a9ba4), tile: 2, seg: 1.5 });
     zone.box({ x: 0, z: 0, w: 8, d: 8, h: 0.6, y: -0.63, map: white, collide: false });
-    zone.box({ x: 0, z: -4.2, w: 8.8, d: 0.4, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(0, -4.6, 9, 0.8);
-    zone.box({ x: -4.2, z: 0, w: 0.4, d: 8, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(-4.6, 0, 0.8, 9);
-    zone.box({ x: 4.2, z: 0, w: 0.4, d: 8, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(4.6, 0, 0.8, 9); zone.collide(0, 4.6, 9, 0.8);
+    zone.box({ x: 0, z: -4.2, w: 8.8, d: 0.4, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(0, -4.4, 9, 0.8);
+    zone.box({ x: -4.2, z: 0, w: 0.4, d: 8, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(-4.4, 0, 0.8, 9);
+    zone.box({ x: 4.2, z: 0, w: 0.4, d: 8, h: 4, map: white, tile: 2.2, collide: false }); zone.collide(4.4, 0, 0.8, 9); zone.collide(0, 4.4, 9, 0.8);
     chair(zone, 0.2, 1.6, Math.PI, { wood: 0xd8d0c0 });
     // el dibujo
     zone.panel({ x: 0, y: 1.9, z: -3.98, w: 1.6, h: 1.6, map: tex.drawing(), unlit: false });
@@ -25,7 +25,7 @@ export default {
       await g.examine(['Un dibujo hecho con lápices de colores, pegado con cinta. Un esqueleto y un fantasma cogidos de la mano. Un sol. Hierba.', 'Abajo, un nombre escrito con letra torpe: «T _ _ O». Está tachado en rojo, con mucha fuerza, como por alguien que se arrepintió.']);
       await g.giveMemory('mem_drawing'); g.secrets.discover('s_quiet'); } });
     // puerta de salida
-    doorFrame(zone, -4.0, 1.6, { w: 1.2, h: 2.3, rotY: Math.PI / 2, light: 0x2a2038, closed: false });
+    doorFrame(zone, -4.0, 1.6, { w: 1.2, h: 2.3, rotY: Math.PI / 2, light: 0x2a2038, closed: false, onWall: true });
     zone.trigger({ id: 'exit_quiet', x0: -5.4, x1: -3.8, z0: 0.6, z1: 2.6, fn: async (g) => { g.audio.sfx('door'); await g.world.go('lobby', 'from_quiet'); } });
     zone.interact({ id: 'qt_sit', x: 0.2, z: 1.6, r: 1.4, prompt: 'Sentarse', act: async (g) => { await g.player.sitOn({ id: 'qt_chair', x: 0.2, z: 1.75, yaw: Math.PI, h: 0.47 }); await g.sleep(600); } });
     // el otro: un esqueleto de cuatro tonos de verde (sólo a partir de la segunda visita)

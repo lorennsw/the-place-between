@@ -26,11 +26,11 @@ export default {
     for (const [a, b] of [[-8, -4.6], [4.6, 8]]) { seg(a, b, 0, 1.1); seg(a, b, 2.9, 4.4); }
     seg(-2.2, 2.2, 3.4, 4.4);
     seg(-2.2, -1.0, 0, 3.4); seg(1.0, 2.2, 0, 3.4);   // flancos: la Puerta Flotante queda enmarcada en el muro, no suelta en un agujero
-    zone.collide(0, -10.6, 28, 0.8);
-    zone.box({ x: -W, z: -0.6, w: 0.4, d: 19.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false }); zone.collide(-13.9, -0.6, 0.8, 21);
+    zone.collide(0, -10.4, 28, 0.8);
+    zone.box({ x: -W, z: -0.6, w: 0.4, d: 19.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false }); zone.collide(-13.4, -0.6, 0.8, 21);
     zone.box({ x: W, z: -6.5, w: 0.4, d: 7.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false }); zone.box({ x: W, z: 4.5, w: 0.4, d: 9.4, h: 1.5, map: wallpaper, tile: 2.2, collide: false });
     zone.box({ x: W, z: -1.5, w: 0.4, d: 2.6, h: 0.3, y: 1.5, map: wallpaper, tile: 2.2, collide: false });
-    zone.collide(13.9, -6.5, 0.8, 7.4); zone.collide(13.9, 4.5, 0.8, 9.4);
+    zone.collide(13.4, -6.5, 0.8, 7.4); zone.collide(13.4, 4.5, 0.8, 9.4);
     for (const [x0, x1] of [[-13, -8], [-4.6, -2.2], [2.2, 4.6], [8, 13]]) zone.box({ x: (x0 + x1) / 2, z: N + 0.24, w: x1 - x0, d: 0.1, h: 1.1, map: wood, tile: 1.5, collide: false });
     zone.box({ x: -W + 0.24, z: -0.6, w: 0.1, d: 19, h: 1.1, map: wood, tile: 1.5, collide: false });
     // --- vacío exterior visible por las ventanas
@@ -44,7 +44,7 @@ export default {
     for (const cx of [-6.3, 6.3]) { zone.box({ x: cx, z: N + 0.05, w: 3.5, d: 0.12, h: 0.1, y: 1.1, map: wood, collide: false }); zone.box({ x: cx, z: N + 0.05, w: 0.1, d: 0.12, h: 1.8, y: 1.1, map: wood, collide: false }); }
     // --- recepción
     desk(zone, -7, -8.0, 6.4, 1.3, 1.05); zone.panel({ x: -7, y: 3.4, z: N + 0.22, w: 3.2, h: 0.9, map: tex.sign('RECEPCIÓN', { w: 64, h: 18, size: 14, bg: 0x2a2438, fg: 0xe8dcc0 }), unlit: true, color: 0xd8d0c0 });
-    zone.panel({ x: -7, y: 1.5, z: -7.36, w: 1.6, h: 0.5, map: tex.sign('VUELVO ENSEGUIDA', { w: 64, h: 18, size: 13, bg: 0x6a2e34, fg: 0xf0e0c0 }), unlit: false });
+    zone.panel({ x: -7, y: 1.5, z: -7.36, w: 2.3, h: 1.0, map: tex.sign('VUELVO\nENSEGUIDA', { w: 64, h: 28, size: 13, bg: 0x6a2e34, fg: 0xf0e0c0 }), unlit: false });
     const number = tex.sign('TURNO ACTUAL\n0', { w: 48, h: 28, size: 13, bg: 0x101010, fg: 0xff9a3a });
     zone.panel({ x: -3.6, y: 3.0, z: N + 0.22, w: 1.7, h: 1.0, map: number, emissive: 0x402008, unlit: false });
     const bell = zone.box({ x: -9.2, z: -7.9, w: 0.3, d: 0.3, h: 0.16, y: 1.13, map: tex.metal(0xb89a50), collide: false });
@@ -69,11 +69,13 @@ export default {
     zone.panel({ x: -13.0, y: 2.6, z: -0.6, w: 2.6, h: 1.3, rotY: Math.PI / 2, map: tex.sign('LOS RECUERDOS\nNO SE DEVUELVEN', { w: 64, h: 32, size: 14, bg: 0x2a2438, fg: 0xe8dcc0 }), unlit: false });
     zone.interact({ id: 'lb_poster2', x: -12.2, z: -0.6, r: 1.6, prompt: 'Leer el cartel', act: (g) => g.examine(['«LOS RECUERDOS NO SE DEVUELVEN. SE ENTREGAN A CAMBIO DE OTRO RECUERDO, QUE TAMPOCO SE DEVOLVERÁ».']) });
     // --- puerta de despertar (oeste)
-    doorFrame(zone, -13.0, 4.2, { w: 1.3, h: 2.3, rotY: Math.PI / 2, light: 0x2a2c48, wood: 0x3e3028 });
+    zone.box({ x: -W, z: 4.2, w: 0.42, d: 2.2, h: 2.7, map: wallpaper, tile: 2.2, collide: false });   // el muro sube hasta la altura de la puerta
+    doorFrame(zone, -13.0, 4.2, { w: 1.3, h: 2.3, rotY: Math.PI / 2, light: 0x2a2c48, wood: 0x3e3028, onWall: true });
     zone.interact({ id: 'lb_backdoor', x: -12.0, z: 4.2, r: 1.5, prompt: 'Volver a La Habitación', act: async (g) => { await g.narrate(['Detrás de la puerta, la habitación vacía espera con paciencia. Siempre espera.']); g.audio.sfx('door'); await g.world.go('awakening', 'from_lobby'); } });
     // --- panel con la textura rota (error intencionado) -> sala silenciosa
     const missing = zone.panel({ x: -12.98, y: 1.6, z: -5.6, w: 2.2, h: 2.2, rotY: Math.PI / 2, map: tex.missing(), unlit: true });
-    const qdoor = doorFrame(zone, -13.0, -5.6, { w: 1.2, h: 2.3, rotY: Math.PI / 2, light: 0xeeeeee, closed: false }); qdoor.visible = false;
+    zone.box({ x: -W, z: -5.6, w: 0.42, d: 2.4, h: 2.7, map: wallpaper, tile: 2.2, collide: false });
+    const qdoor = doorFrame(zone, -13.0, -5.6, { w: 1.2, h: 2.3, rotY: Math.PI / 2, light: 0xeeeeee, closed: false, onWall: true }); qdoor.visible = false;
     const glitchOpen = () => { missing.visible = false; qdoor.visible = true; };
     if (S.get('opened_hidden_door')) glitchOpen();
     zone.onUpdate((dt, t) => { if (!S.get('opened_hidden_door')) missing.visible = (Math.sin(t * 9) * Math.sin(t * 3.3) > -0.55); });
@@ -98,10 +100,11 @@ export default {
       g.mimSays('¿Cero? ¡Eso es increíble! Hacía mil años que no se veía un cero. ¡Te van a atender YA!');
     } });
     // --- la Puerta Flotante
-    for (let i = 0; i < 3; i++) zone.box({ x: 0, z: -7.7 - i * 0.45, w: 3.2 - i * 0.4, d: 0.45, h: 0.18 * (i + 1) + 0.04, map: tex.stone(0x6a6258), tile: 1.5 });
+    for (let i = 0; i < 3; i++) zone.box({ x: 0, z: -6.7 - i * 0.45, w: 3.2 - i * 0.4, d: 0.45, h: 0.18 * (i + 1) + 0.04, map: tex.stone(0x6a6258), tile: 1.5 });
     const fd = doorFrame(zone, 0, -9.4, { w: 1.5, h: 2.7, light: 0xcfe8ff, wood: 0x3a3a4a }); fd.position.y = 0.75;
+    zone.collide(0, -9.4, 2.0, 0.6);   // la puerta tiene volumen: se puede rodear y pasar entre ella y los escalones, pero no meterse dentro
     zone.onUpdate((dt, t) => { fd.position.y = 0.8 + Math.sin(t * 1.1) * 0.08; });
-    zone.interact({ id: 'lb_door', x: 0, z: -7.0, r: 2.0, prompt: 'Hablar con la Puerta', act: (g) => g.talk('door') });
+    zone.interact({ id: 'lb_door', x: 0, z: -8.4, r: 1.9, prompt: 'Hablar con la Puerta', act: (g) => g.talk('door') });
     // --- reja del anexo (este)
     const gate = zone.box({ x: 12.9, z: -1.5, w: 0.2, d: 2.6, h: 1.8, map: tex.metal(0x4a4640), tile: 1, collide: false });
     const gateCol = zone.collide(12.9, -1.5, 0.6, 2.6); const sync = () => { const open = !!S.get('annex_open'); gate.visible = !open; gateCol.off = open; };
@@ -145,7 +148,9 @@ export default {
     });
     const gerald = new NPC({ id: 'gerald', name: 'GERALD', kind: 'stool', x: -1.2, z: 0.9, yaw: Math.PI, convId: 'gerald', voice: { pitch: 170, wave: 'sawtooth' }, shadow: 0.4, face: false });
     zone.addNpc(gerald, 0.8); zone.interact({ id: 'npc_gerald', target: gerald.root.position, r: 1.9, prompt: 'Hablar con Gerald', act: (g) => g.talk('gerald') });
-    zone.listen('sit_gerald', async () => { S.set('sat_gerald', 1); await game.player.sitOn({ id: 'gerald', x: -1.2, z: 0.85, yaw: Math.PI, h: 0.7 }); game.audio.sfx('creak'); game.bark(gerald.root, '¡¡MI PUESTO!!'); game.secrets.discover('s_gerald'); });
+    const geraldBack = (v) => gerald.root.traverse((o) => { if (o.name === 'stool_back') o.visible = v; });   // sentado en él, no se le ve el respaldo (taparía al esqueleto)
+    zone.onStand = (g, seat) => { if (seat === 'gerald') geraldBack(true); };
+    zone.listen('sit_gerald', async () => { S.set('sat_gerald', 1); geraldBack(false); await game.player.sitOn({ id: 'gerald', x: -1.2, z: 0.9, yaw: Math.PI, h: 0.8 }); game.audio.sfx('creak'); game.bark(gerald.root, '¡¡MI PUESTO!!'); game.secrets.discover('s_gerald'); });
     // La Alta: aparece fuera, lejos; cada visita está más cerca
     const tall = new NPC({ id: 'tall', name: 'LA ALTA', kind: 'tall', x: 0, z: -22, shadow: 0.5, bob: 0.05 }); tall.faceRange = 99;
     const visit = Math.min(Math.max((S.visits.lobby || 1) - 1, 0), TALL_SPOTS.length - 1);

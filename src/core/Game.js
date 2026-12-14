@@ -120,7 +120,8 @@ export class Game {
     if (!m.chaptersCompleted.includes(n)) m.chaptersCompleted.push(n); m.totalPlaytime += 0; await this.saveMeta();
     await this.ui.fade(1, 1400); this.audio.silence(1);
     await this.ui.card(`CAPÍTULO ${n} COMPLETADO`, 'THE FORGOTTEN LOBBY', `Tiempo: ${fmtTime(S.playtime)}  ·  Recuerdos: ${S.memories.length}  ·  Objetos: ${S.items.length}  ·  Secretos: ${m.secrets.length}`);
-    await this.ui.card('CAPÍTULO 2', 'THE UPSIDE FOREST', 'Todavía no existe en esta versión: tras la Puerta hay un hueco con forma de bosque. Esta es la rebanada vertical del Capítulo 1.\n\nPuedes volver al Vestíbulo a buscar secretos. El menú principal ha cambiado.');
+    await this.ui.card('FIN DEL CAPÍTULO 1', 'GRACIAS POR JUGAR', 'Has llegado al final de la parte jugable de esta versión. El Capítulo 2, THE UPSIDE FOREST, todavía no existe: tras la Puerta hay un hueco con forma de bosque.\n\nPuedes seguir en el Vestíbulo buscando secretos y recuerdos, o guardar y volver al menú (que ha cambiado).');
+    if (n >= 6) { await this.ui.endCredits(); }   // créditos finales tras el último capítulo (los capítulos 2-6 aún no existen)
     S.set('ch1_done', 1); this.audio.music(this.world.zone.def.music); await this.ui.fade(0, 900); this.cutscene = false; await this.autosave(true);
   }
   // ---------- bucle ----------
@@ -131,6 +132,7 @@ export class Game {
       else if (this.mode === 'title') { this.titleScene.update(dt, this.time); this.renderer.render(this.titleScene.scene, this.titleScene.camera, dt, this.time); }
       else if (this.mode === 'play') {
         this.updatePlay(dt); this.renderer.render(this.world.scene, this.cameraRig.cam, dt, this.time);
+        this.ui.dialogue.port3d.render(dt, this.time);
         const cv = this.renderer.canvas; this.ui.updateBarks(this.cameraRig.cam, cv.clientWidth, cv.clientHeight);
       }
     } catch (e) { console.error('[frame]', e); }

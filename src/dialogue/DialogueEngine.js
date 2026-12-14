@@ -40,7 +40,7 @@ export class DialogueEngine {
   }
   async say(who, text, mood = 'neutral') {
     const sp = SPEAKERS[who] || SPEAKERS.narr; const name = sp.name(this.game.state);
-    await this.game.ui.dialogue.say({ who, name, text, mood, portrait: sp.portrait, color: sp.color, voice: sp.voice });
+    await this.game.ui.dialogue.say({ who, name, text, mood, portrait: sp.portrait, portrait3d: sp.portrait3d, color: sp.color, voice: sp.voice });
   }
   has(id) { return !!CONVS[id]; }
 }

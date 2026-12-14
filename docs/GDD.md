@@ -83,7 +83,7 @@ El cuento no tiene final (parte 3). **Teo debe decidir cómo termina.** La respu
 - **Evolución:** cada parte del cuento que cuenta (3 hitos) revela algo cierto: Teo, Mim, La Alta.
 
 ### MR. NULL — comerciante de objetos que no existen
-- **Diseño:** chaqué, sombrero de copa, máscara blanca con ∅. Cada frase llega con retraso (existe en otro día).
+- **Diseño:** bruja low-poly con escoba y polillas (modelo CC BY 4.0, ver créditos; reducido y pintado por `tools/build-witch.mjs`). Cada frase llega con retraso (existe en otro día). Su retrato de diálogo es el modelo 3D asomando del marco.
 - **Personalidad:** pomposo, cordial, enigmático, cómico.
 - **Objetivo:** que alguien **termine su cuento**. Si Teo lo hace (Cap. 5), Null «existe» y su tienda se vuelve real.
 - **Secretos:** conoce el futuro porque vive en páginas no escritas. Sus «avisos gratuitos» son pistas verdaderas (Cap. 2 y Cap. 6).

@@ -9,8 +9,15 @@
     "build": "vite build",
     "preview": "vite preview",
     "build:model": "node tools/build-skeleton.mjs",
+    "build:witch": "node tools/build-witch.mjs",
     "test": "node tests/smoke.mjs"
   },
-  "dependencies": { "three": "^0.187.0" },
-  "devDependencies": { "@fontsource/vt323": "^5.2.0", "vite": "^8.0.0" }
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource/vt323": "^5.2.0",
+    "meshoptimizer": "^1.3.0",
+    "vite": "^8.0.0"
+  }
 }

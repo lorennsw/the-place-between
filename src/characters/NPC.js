@@ -10,7 +10,7 @@ export class NPC {
   constructor(def) {
     Object.assign(this, { id: def.id, name: def.name || def.id, kind: def.kind, x: def.x, z: def.z, yaw: def.yaw || 0, voice: def.voice || {}, convId: def.convId, radius: def.radius ?? 1.6, face: def.face !== false, bob: def.bob || 0 });
     this.root = new THREE.Group(); this.root.position.set(this.x, def.y || 0, this.z); this.root.rotation.y = this.yaw;
-    this.root.userData.barkY = { ghost: 1.55, stool: 1.6, null: 2.4, tall: 3.6 }[def.kind] ?? (1.35 * (def.scale || 1) + 0.3); this.base = def.y || 0; this.t = Math.random() * 6; this.stare = 0; this.barkTimer = 0; this.visible = true; this.alpha = 1; this.state = 'idle';
+    this.root.userData.barkY = { ghost: 1.55, stool: 1.6, null: 2.2, tall: 3.6 }[def.kind] ?? (1.35 * (def.scale || 1) + 0.3); this.base = def.y || 0; this.t = Math.random() * 6; this.stare = 0; this.barkTimer = 0; this.visible = true; this.alpha = 1; this.state = 'idle';
     this.shadow = new THREE.Mesh(new THREE.CircleGeometry(def.shadow ?? 0.4, 8), ps1Material({ map: null, color: 0x000000, unlit: true, alpha: 0.5, depthWrite: false }));
     this.shadow.rotation.x = -Math.PI / 2; this.shadow.position.y = 0.025;
     if (def.kind === 'skeleton' || def.kind === 'gbc') {

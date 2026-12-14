@@ -14,11 +14,14 @@ export default {
     const S = game.state, wp = tex.wallpaper(0x7a5468, 0x6a4658), wood = tex.wood(0x6b4a32);
     zone.floor({ w: 16, d: 11, x: 0, z: -0.5, map: tex.wood(0x7a5638), tile: 2, seg: 1.5 });
     zone.box({ x: 0, z: -0.5, w: 16, d: 11, h: 0.8, y: -0.83, map: tex.void(0x1c1a26), collide: false });
-    zone.box({ x: 0, z: -6.2, w: 16.4, d: 0.4, h: 4.2, map: wp, tile: 2.2, collide: false }); zone.collide(0, -6.6, 17.5, 0.8);
+    zone.box({ x: 0, z: -6.2, w: 16.4, d: 0.4, h: 4.2, map: wp, tile: 2.2, collide: false }); zone.collide(0, -6.4, 17.5, 0.8);
     zone.box({ x: -8.2, z: -4.1, w: 0.4, d: 4.2, h: 1.5, map: wp, tile: 2.2, collide: false }); zone.box({ x: -8.2, z: 3.2, w: 0.4, d: 4.8, h: 1.5, map: wp, tile: 2.2, collide: false });
-    doorFrame(zone, -8.2, -1, { w: 2.4, h: 2.3, rotY: Math.PI / 2, light: 0x3a3c60, wood: 0x4a3426, closed: false });   // salida al Vestíbulo
-    zone.collide(-8.9, -4.1, 0.8, 4.2); zone.collide(-8.9, 3.2, 0.8, 4.8);
-    zone.box({ x: 8.2, z: -0.5, w: 0.4, d: 11, h: 1.5, map: wp, tile: 2.2, collide: false }); zone.collide(8.9, -0.5, 0.8, 11.5); zone.collide(0, 5.4, 17.5, 0.8);
+    // salida al Vestíbulo: se ve de canto con esta cámara, así que se marca con postes, un rótulo en el suelo y luz azul (legible desde arriba)
+    for (const pz of [-2.3, 0.3]) zone.box({ x: -8.2, z: pz, w: 0.45, d: 0.45, h: 2.2, map: tex.wood(0x4a3426), tile: 1, collide: false });
+    { const fs = mesh(new THREE.PlaneGeometry(2.6, 1.0), mat(tex.sign('← VESTÍBULO', { w: 64, h: 24, size: 16, bg: 0x20243c, fg: 0xb8c4ff }), { unlit: true }), -6.9, 0.04, -1); fs.rotation.x = -Math.PI / 2; zone.add(fs); }   // rótulo en el suelo (UV completas)
+    zone.light(-7.6, 1.5, -1, 0x8a90ff, 5.5, 1.0, 0.03);
+    zone.collide(-8.4, -4.1, 0.8, 4.2); zone.collide(-8.4, 3.2, 0.8, 4.8);
+    zone.box({ x: 8.2, z: -0.5, w: 0.4, d: 11, h: 1.5, map: wp, tile: 2.2, collide: false }); zone.collide(8.4, -0.5, 0.8, 11.5); zone.collide(0, 5.4, 17.5, 0.8);
     zone.floor({ w: 5, d: 3.2, x: 3.5, z: -1.2, y: 0.03, map: tex.cloth(0x3a2a52), tile: 1.5 });
     // mostrador de MR. NULL
     desk(zone, 3.5, -1.3, 5.4, 1.1, 1.05, 0x4a3426);
@@ -45,7 +48,7 @@ export default {
     plant(zone, -6.8, -5);
     // salida al vestíbulo (oeste)
     zone.trigger({ id: 'to_lobby', x0: -9.6, x1: -7.6, z0: -2.2, z1: 0.2, fn: async (g) => { g.audio.sfx('door'); await g.world.go('lobby', 'from_annex'); } });
-    zone.panel({ x: -8.0, y: 3.3, z: -1.0, w: 2.2, h: 0.7, rotY: Math.PI / 2, map: tex.sign('← VESTÍBULO', { w: 48, h: 14, size: 12, bg: 0x2a2438, fg: 0xe8dcc0 }), unlit: false });
+
     // luces
     zone.light(-3, 3.2, -1, 0xd8a8ff, 9, 0.8); zone.light(3.5, 2.6, -2, 0xffd890, 9, 1.0, 0.08); zone.light(6, 3.0, 3, 0xa8e8d0, 8, 0.6); zone.light(-6.5, 2.4, -1, 0xffc090, 6, 0.5);
     // PNJ
@@ -57,6 +60,6 @@ export default {
   },
   async enter(game) {
     const S = game.state; game.addJournal('places/annex');
-    if (!S.get('met_null')) { game.hint('Un comerciante de chaqué y máscara blanca ordena algo que no está.', 4500); }
+    if (!S.get('met_null')) { game.hint('Una comerciante con sombrero de bruja ordena algo que no está.', 4500); }
   },
 };

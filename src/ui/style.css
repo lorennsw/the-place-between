@@ -21,8 +21,10 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color:
 #barks .bark { position: absolute; transform: translate(-50%, -100%); padding: 3px 10px; max-width: 280px; text-align: center; font-size: 21px; background: rgba(240,236,224,.95); color: #1a1830; border: 2px solid #1a1830; line-height: 1; }
 /* Diálogo */
 #dlg { position: absolute; left: 50%; bottom: 3.5%; transform: translateX(-50%); width: min(880px, 94%); min-height: 150px; padding: 12px 16px; display: flex; gap: 16px; pointer-events: auto; }
-#portrait { width: 96px; height: 96px; image-rendering: pixelated; border: 2px solid var(--edge2); background: #000; flex: none; align-self: flex-start; }
-#dlg.noport #portrait { display: none; }
+#portwrap { position: relative; width: 96px; height: 96px; flex: none; align-self: flex-start; }
+#portrait { width: 96px; height: 96px; image-rendering: pixelated; border: 2px solid var(--edge2); background: #000; box-sizing: border-box; }
+#port3d { display: none; position: absolute; left: -14px; bottom: 0; width: 124px; height: 180px; image-rendering: pixelated; pointer-events: none; }   /* más alto que el marco: el sombrero y la escoba sobresalen */
+#dlg.noport #portwrap { display: none; }
 #dlg-main { flex: 1; min-width: 0; }
 #dlg-name { font-size: 26px; letter-spacing: 2px; margin-bottom: 2px; }
 #dlg-text { font-size: 27px; line-height: 1.12; min-height: 90px; white-space: pre-wrap; }
@@ -72,15 +74,24 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color:
 .list .item { padding: 0 10px; font-size: 25px; cursor: pointer; border: 2px solid transparent; }
 .list .item.sel { background: var(--sel); border-color: var(--edge2); color: #fff; }
 .contra { color: #ff9a8a; font-size: 21px; }
-#memscene { position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.88) 78%); justify-content: flex-end; padding-bottom: 26px; box-sizing: border-box; pointer-events: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+#memscene { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0, transparent 66%, #5a5490 66%, #5a5490 calc(66% + 2px), #07050f calc(66% + 2px)); box-sizing: border-box; pointer-events: auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding-top: calc(66vh + 12px); }
 #memtitle { font-size: 24px; color: var(--acc); letter-spacing: 3px; }
-#memtext { font-size: 28px; max-width: 760px; min-height: 120px; text-align: center; line-height: 1.12; padding: 0 20px; }
+#memtext { font-size: 26px; max-width: 820px; min-height: 64px; text-align: center; line-height: 1.12; padding: 0 20px; color: #f4f0e6; }
 #memhint { font-size: 18px; color: var(--dim); animation: blink 1s steps(2) infinite; }
-#card { position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; pointer-events: auto; padding: 20px; }
+#card { z-index: 30; position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; pointer-events: auto; padding: 20px; }
 #card .t1 { font-size: 22px; color: var(--dim); letter-spacing: 3px; } #card .t2 { font-size: clamp(32px,5vw,60px); color: var(--acc); letter-spacing: 5px; } #card .t3 { font-size: 26px; max-width: 760px; line-height: 1.15; margin-top: 12px; }
 #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 #boot { position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 40px; letter-spacing: 6px; color: var(--acc); pointer-events: auto; z-index: 99; }
 #boot .sub { font-size: 20px; color: var(--dim); margin-top: 8px; letter-spacing: 2px; }
 @media (max-width: 700px) { html, body { font-size: 20px; } .split { flex-direction: column; } .desc { width: 100%; } }
 
-#ui.inmem #hint, #ui.inmem #prompt, #ui.inmem #zonecard, #ui.inmem #toasts, #ui.inmem #barks { display: none !important; }
+#ui.inmem #hint, #ui.inmem #prompt, #ui.inmem #zonecard, #ui.inmem #toasts, #ui.inmem #barks, #ui.inmem #screens, #ui.inmem #dlg { display: none !important; }   /* el Diario y demás pantallas se ocultan mientras dura el recuerdo; vuelven al terminar */
+
+/* créditos */
+#credits { position: absolute; inset: 0; background: #000; overflow: hidden; pointer-events: auto; z-index: 50; }
+#credits .roll { position: absolute; left: 0; right: 0; top: 100%; text-align: center; animation: creditsroll 70s linear forwards; padding: 0 5%; }
+@keyframes creditsroll { to { transform: translateY(calc(-100% - 100vh)); } }
+#credits .c-h { font-size: 30px; color: var(--acc); letter-spacing: 3px; margin-top: 10px; }
+#credits .c-n { font-size: 26px; }
+#credits .c-s { font-size: 20px; color: #a8a0c0; max-width: 780px; margin: 0 auto; }
+#credits .c-hint { position: absolute; bottom: 10px; width: 100%; text-align: center; font-size: 16px; color: #5a5470; }

@@ -87,7 +87,7 @@ export class AudioManager {
     if (!this.ctx || this.ctx.state !== 'running') return; const t = this.ctx.currentTime;
     const f = this.manifest.sfx?.[name]; if (f) { this._sfxFile(f); return; }
     switch (name) {
-      case 'step': { const fl = a.floor || 'tile', run = a.run; const cfg = { tile: [900, 2600, 0.09], wood: [300, 1300, 0.12], carpet: [150, 700, 0.07], void: [90, 400, 0.05], white: [500, 3200, 0.05] }[fl] || [500, 1800, 0.08];
+      case 'step': { const fl = a.floor || 'tile', run = a.run; const cfg = { tile: [900, 2600, 0.09], wood: [300, 1300, 0.12], carpet: [150, 700, 0.07], void: [90, 400, 0.05], white: [500, 3200, 0.05], grass: [350, 1400, 0.06] }[fl] || [500, 1800, 0.08];
         this.noise(t, 0.07, { gain: cfg[2] * (run ? 1.3 : 1), hp: cfg[0], lp: cfg[1], rate: 0.8 + Math.random() * 0.5 }); break; }
       case 'select': this.osc('square', 520, t, 0.05, { gain: 0.07, rel: 0.04 }); break;
       case 'confirm': this.osc('square', 440, t, 0.06, { gain: 0.08 }); this.osc('square', 660, t + 0.06, 0.09, { gain: 0.08 }); break;

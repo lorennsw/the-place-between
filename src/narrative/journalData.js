@@ -8,17 +8,25 @@ export const JOURNAL = {
     null: { title: 'MR. NULL', text: (S) => t('Una bruja de sombrero morado y escoba, con un ∅ en vez de nombre. Vende objetos que no existen, con garantía, que tampoco existe.', S.get('helped_the_merchant') && 'Le devolví su sello. Me pagó con una moneda inexistente, una promesa vaga sobre «el martes» y un consejo sobre árboles.') },
     tall: { title: 'LA ALTA', text: (S) => t('Una figura muy alta y quieta, de abrigo largo, lejos, al otro lado de las ventanas. Siempre me mira. Nunca se mueve... mientras yo la miro.', S.get('tall_vanished') && 'Cuando la miré demasiado tiempo desapareció. No se fue enfadada. Más bien como quien se aparta para no molestar.') },
     door: { title: 'LA PUERTA', text: () => 'Una puerta que flota en el Vestíbulo. Habla. Antes era otra cosa; dice que esto da más estabilidad laboral. Pregunta nombres.' },
+    fox: { title: 'ZORRO AYER', text: (S) => t('Un zorro reportero del «Diario del Día Anterior». Escribe las noticias antes o después de que pasen, según cuánto corra.', S.get('fox_future') && 'Me adelantó dos titulares: una funcionaria sin nombre que me ofrecerá un nombre que no es mío, y una frase sobre quedarse dormido dentro de una historia.') },
+    snail: { title: 'ATAJO', text: () => 'Un caracol que es su propio atajo. El camino corto y el largo duran lo mismo; sólo cambia la conversación. Dice que el puente sólo existe si no lo miras.' },
+    crow: { title: 'LOS CUERVOS DEL REVÉS', text: (S) => t('Tres cuervos que cuelgan boca abajo. Dos mienten. Uno dice la verdad y se avergüenza tanto que lo susurra con un «mentira».', S.get('bridge_done') && 'Era el del medio. El poste rojo. Fiarse de quien duda, qué cosa más rara.') },
+    root: { title: 'DOÑA RAÍZ', text: (S) => t('Un árbol anciano que habla hacia abajo y crece al revés. Sabe cómo acaba el bosque, pero no lo cuenta «para no quitarme el paseo».', S.get('root_solved') && 'Le leí el árbol del revés: azul, verde, rojo. Me dio un mapa-anillo y una lámpara que no es mía. Tampoco no lo es.') },
     gbc: { title: 'PIXEL', text: () => 'Un esqueleto de cuatro tonos de verde, escondido en la Sala Blanca. Viene de una memoria «que cabe en un bolsillo».' },
   },
   places: {
     awakening: { title: 'LA HABITACIÓN', text: () => 'Una habitación sin suelo debajo, ni cielo encima. Una silla, una lámpara, una puerta. En el suelo hay una marca rectangular donde debió de haber una cama.' },
     lobby: { title: 'EL VESTÍBULO OLVIDADO', text: () => 'Una sala de espera que flota en el vacío. Aquí esperan las cosas que el mundo ha dejado de recordar. Hay una recepción sin recepcionista, una máquina de turnos y una puerta flotante.' },
     annex: { title: 'OBJETOS PERDIDOS', text: () => 'La tienda de Mr. Null, al este del Vestíbulo. Estanterías llenas de cosas que no existen. Huele a martes.' },
+    glade: { title: 'EL CLARO COLGANTE', text: () => 'Una copa de árbol flotante, verde y blanda. Los troncos cuelgan del «cielo» con las raíces al aire. Hay tres tocones con cinta de color: rojo, azul y verde.' },
+    ravine: { title: 'LA CAÑADA DEL REVÉS', text: (S) => t('Un abismo con tres postes de colores en la orilla y un tronco con tres cuervos al revés.', S.get('bridge_done') && 'El puente aparece si cierras los ojos junto al poste correcto. Después queda a medias, parpadeando, como si le diese vergüenza ser visto.') },
+    root: { title: 'CASA DE DOÑA RAÍZ', text: () => 'Un claro con un árbol enorme del revés, una cuna de corteza vacía y un camino entre las raíces que baja a algún sitio con olor a ciudad.' },
     quiet: { title: 'LA SALA BLANCA', text: () => 'Una habitación escondida tras una pared que «no cargó». No hay música. No hay ruido. Sólo mis pasos y un dibujo.' },
   },
   notes: {
     machine: { title: 'MÁQUINA DE TURNOS', text: () => 'Sólo acepta monedas inexistentes. Las existentes las devuelve con un sermón de tres partes. Necesito una de las otras.' },
+    rings: { title: 'ANILLOS DEL REVÉS', text: (S) => t('Tocones del Claro: ROJO 3 anillos · AZUL 1 · VERDE 2.', 'Doña Raíz: los años se leen de dentro hacia fuera; se empieza por el que menos anillos tiene.', S.get('root_solved') && 'Orden correcto: azul, verde, rojo.') },
     ticket: { title: 'FICHA DE TURNO Nº 0', text: () => 'Mim dijo que hacía mil años que no se veía un cero. Me pregunto por qué me tocó justo ése.' },
   },
 };
-export const JOURNAL_ORDER = { characters: ['mim', 'pip', 'gerald', 'null', 'tall', 'door', 'gbc'], places: ['awakening', 'lobby', 'annex', 'quiet'], notes: ['machine', 'ticket'] };
+export const JOURNAL_ORDER = { characters: ['mim', 'pip', 'gerald', 'null', 'tall', 'door', 'gbc', 'fox', 'snail', 'crow', 'root'], places: ['awakening', 'lobby', 'annex', 'quiet', 'glade', 'ravine', 'root'], notes: ['machine', 'ticket', 'rings'] };

@@ -7,8 +7,9 @@ import gerald from './data/gerald.js';
 import nullc from './data/null.js';
 import door from './data/door.js';
 import gbc from './data/gbc.js';
+import { fox, snail, crowA, crowB, crowC, root } from './data/forest.js';
 
-const CONVS = { mim, pip, gerald, null: nullc, door, gbc };
+const CONVS = { mim, pip, gerald, null: nullc, door, gbc, fox, snail, crowA, crowB, crowC, root };
 // Motor de diálogo basado en datos: nodos {lines, fx, after, branch, choices, go}. Las líneas pueden llevar condición (if), emoción (m) y hablante (s).
 export class DialogueEngine {
   constructor(game) { this.game = game; this.active = false; }

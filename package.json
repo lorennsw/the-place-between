@@ -1,0 +1,16 @@
+{
+  "name": "the-place-between",
+  "version": "0.1.0",
+  "description": "THE PLACE BETWEEN — aventura narrativa 3D PS1 (Three.js + Vite)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:model": "node tools/build-skeleton.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "dependencies": { "three": "^0.187.0" },
+  "devDependencies": { "@fontsource/vt323": "^5.2.0", "vite": "^8.0.0" }
+}

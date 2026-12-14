@@ -1,0 +1,5 @@
+import awakening from './awakening.js';
+import lobby from './lobby.js';
+import annex from './annex.js';
+import quiet from './quiet.js';
+export const ZONES = { awakening, lobby, annex, quiet };

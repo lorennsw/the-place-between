@@ -7,5 +7,6 @@ export const ITEMS = {
   echo: { name: 'Eco de segunda mano', kind: 'EXTRAÑO', icon: 'echo', desc: 'Un eco ya usado. Si lo sacudes junto al oído se oye: «...mano». Alguien dijo algo antes que tú, y se le quedó dentro.', later: 'Cap. 3: repite una frase olvidada de un habitante sin nombre.' },
   tuesday: { name: 'Un martes (usado)', kind: 'EXTRAÑO', icon: 'tuesday', desc: 'Un martes. Está un poco gastado por los bordes y huele a lluvia de otra ciudad. No se puede gastar, pero tampoco devolver.', later: 'Cap. 4: ocupa el hueco de un día que le falta a alguien.' },
   cartridge: { name: 'Cartucho sin etiqueta', kind: 'EXTRAÑO', icon: 'cartridge', desc: 'Un cartucho gris con una pegatina descolorida: sólo se lee «...OY». Si te lo acercas al oído se oye una musiquilla de cuatro notas. Alegre. Un poco triste.', later: 'Final secreto: el cartucho guarda la partida de otro.' },
+  ring_map: { name: 'Mapa-anillo', kind: 'LLAVE', icon: 'ticket', desc: 'Un disco de corteza con anillos concéntricos que, mirados de dentro hacia fuera, dibujan un mapa. Doña Raíz dice que enseña las vueltas que da este lugar. Los caminos son los anillos; tú eres la mancha.' },
 };
 export const KIND_ORDER = ['LLAVE', 'HERRAMIENTA', 'EXTRAÑO'];

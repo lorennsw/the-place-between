@@ -5,6 +5,7 @@ import { buildWitch } from '../characters/Witch.js';
 
 // Retrato 3D del diálogo: el modelo se renderiza en baja resolución sobre un canvas transparente que sobresale del marco.
 import { buildGhost, buildStool } from '../characters/Props.js';
+import { buildFox, buildCrow, buildSnail, buildRoot } from '../characters/Forest.js';
 import { SkeletonActor, loadSkeletonGLB, loadSkeletonTexture } from '../characters/SkeletonActor.js';
 import { ps1Material } from '../engine/PS1Material.js';
 import { tex } from '../engine/Textures.js';
@@ -25,6 +26,10 @@ const BUILD = {
   witch: async () => ({ root: buildWitch(), cam: CAM([0.15, 1.5, 2.2], [-0.12, 1.4, 0]), yaw: 0.35 }),
   ghost: async () => { const g = buildGhost(); g.scale.setScalar(1); return { root: g, cam: CAM([0.1, 1.15, 2.4], [0, 1.1, 0]), yaw: 0.25 }; },
   stool: async () => ({ root: buildStool(), cam: CAM([0.1, 1.0, 2.5], [0, 0.85, 0]), yaw: 0.3 }),
+  fox: async () => ({ root: buildFox(), cam: CAM([0.1, 1.2, 2.6], [0, 1.05, 0]), yaw: 0.3 }),
+  crow: async () => ({ root: buildCrow(), cam: CAM([0.1, 0.8, 2.0], [0, 0.75, 0], 32), yaw: 0.3 }),
+  snail: async () => ({ root: buildSnail(), cam: CAM([0.2, 0.5, 1.8], [0, 0.3, 0], 32), yaw: 0.5 }),
+  root: async () => ({ root: buildRoot(), cam: CAM([0.1, 2.5, 4.4], [0, 2.4, 0], 36), yaw: 0.15 }),
   skull: skel('base'), pip: skel('variant2'), gbc: skel('gbc'), door,
 };
 const RES = [62, 90];   // píxeles internos (se escala con nearest)

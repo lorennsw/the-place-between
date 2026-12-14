@@ -118,11 +118,18 @@ export class Game {
   async completeChapter(n) {
     this.cutscene = true; const S = this.state, m = this.meta;
     if (!m.chaptersCompleted.includes(n)) m.chaptersCompleted.push(n); m.totalPlaytime += 0; await this.saveMeta();
+    const TITLES = { 1: 'THE FORGOTTEN LOBBY', 2: 'THE UPSIDE FOREST' }, NEXT = { 1: ['glade', 'default', 'THE UPSIDE FOREST'] };
     await this.ui.fade(1, 1400); this.audio.silence(1);
-    await this.ui.card(`CAPÍTULO ${n} COMPLETADO`, 'THE FORGOTTEN LOBBY', `Tiempo: ${fmtTime(S.playtime)}  ·  Recuerdos: ${S.memories.length}  ·  Objetos: ${S.items.length}  ·  Secretos: ${m.secrets.length}`);
-    await this.ui.card('FIN DEL CAPÍTULO 1', 'GRACIAS POR JUGAR', 'Has llegado al final de la parte jugable de esta versión. El Capítulo 2, THE UPSIDE FOREST, todavía no existe: tras la Puerta hay un hueco con forma de bosque.\n\nPuedes seguir en el Vestíbulo buscando secretos y recuerdos, o guardar y volver al menú (que ha cambiado).');
-    if (n >= 6) { await this.ui.endCredits(); }   // créditos finales tras el último capítulo (los capítulos 2-6 aún no existen)
-    S.set('ch1_done', 1); this.audio.music(this.world.zone.def.music); await this.ui.fade(0, 900); this.cutscene = false; await this.autosave(true);
+    await this.ui.card(`CAPÍTULO ${n} COMPLETADO`, TITLES[n] || '', `Tiempo: ${fmtTime(S.playtime)}  ·  Recuerdos: ${S.memories.length}  ·  Objetos: ${S.items.length}  ·  Secretos: ${m.secrets.length}`);
+    S.set('ch' + n + '_done', 1);
+    if (NEXT[n]) {   // el capítulo siguiente existe: pasamos a él
+      const [zone, spawn, title] = NEXT[n]; await this.ui.card(`CAPÍTULO ${n + 1}`, title, '«Aquí los árboles crecen hacia abajo. Mira dónde pisas.»');
+      this.world.transitioning = true; try { await this.world.load(zone, spawn); this.player.lock(true); await this.onEnterZone(zone, spawn, null); } finally { this.world.transitioning = false; }
+      await this.ui.fade(0, 900); this.cutscene = false; this.player.lock(false); await this.autosave(true); return;
+    }
+    await this.ui.card(`FIN DEL CAPÍTULO ${n}`, 'GRACIAS POR JUGAR', `Has llegado al final de la parte jugable de esta versión. El Capítulo ${n + 1} todavía no existe: tras este punto hay un hueco con forma de ciudad que aún se está recordando.\n\nPuedes seguir explorando lo que quede por descubrir: secretos, recuerdos y rincones de los capítulos ya jugados.`);
+    if (n >= 6) { await this.ui.endCredits(); }   // créditos finales tras el último capítulo
+    this.audio.music(this.world.zone.def.music); await this.ui.fade(0, 900); this.cutscene = false; await this.autosave(true);
   }
   // ---------- bucle ----------
   frame(now) {

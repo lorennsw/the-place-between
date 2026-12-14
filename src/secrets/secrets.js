@@ -10,5 +10,10 @@ export const SECRETS = {
   s_hum:     { level: 'hard',   title: 'La nana',              hint: 'El silencio contesta, si le das tiempo.' },
   s_gbc:     { level: 'hard',   title: 'Otra memoria',         hint: 'La segunda vez que vuelves a un sitio, a veces ya no es el mismo.' },
   s_tall3:   { level: 'story',  title: 'Cada vez más cerca',   hint: 'Quien te mira desde lejos, se acerca cuando no lo ves.' },
+  s_fox:      { level: 'hidden', title: 'Titular de mañana',    hint: 'Pídele a un reportero la noticia que aún no ha ocurrido.' },
+  s_snail:    { level: 'hidden', title: 'Llegar antes de salir', hint: 'Hay quien se pasa de atajo. Pregúntale por el corto más de una vez.' },
+  s_crow_hint: { level: 'easy',  title: 'El cuervo tímido',     hint: 'La verdad a veces se dice bajito.' },
+  s_rings:    { level: 'story',  title: 'Leer del revés',       hint: 'Los años de un árbol caído se cuentan al otro lado.' },
+  s_bridge:   { level: 'story',  title: 'Un puente tímido',     hint: 'Hay cosas que sólo existen cuando no las miras.' },
   s_mim_again: { level: 'meta', title: 'Otra vez por aquí',    hint: 'Algunos te recuerdan de otras partidas.' },
 };

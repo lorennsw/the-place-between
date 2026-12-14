@@ -42,7 +42,10 @@ export default {
       fx: ['sfx door', 'warp 1.2 1.6', 'chapter_done 1'],
     },
     after: {
-      lines: [{ t: 'Detrás de mí todavía no hay nada. Están terminando de recordarlo.', m: 'neutral' }, { t: 'Vuelva pronto. O antes. Aquí es lo mismo.', m: 'neutral' }],
+      lines: [{ t: 'Ya sabe cómo va esto. Detrás de mí, el bosque ha terminado de recordarse. Está algo mojado.', m: 'neutral' }, { t: '¿Quiere volver a pasar? Le pongo el cero otra vez. No es molestia. Es mi trabajo, y también mi afición.', m: 'neutral' }],
+      choices: [{ t: 'Sí, abre.', go: 'again' }, { t: 'Todavía no.', go: 'no' }],
     },
+    again: { lines: [{ t: 'Pase, pase.', m: 'neutral' }], fx: ['sfx door', 'warp 0.8 1.0', 'zone glade default'] },
+    no: { lines: [{ t: 'Cuando quiera. Aquí nadie se va hasta que se acuerda de por qué vino.', m: 'neutral' }] },
   },
 };

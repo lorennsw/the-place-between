@@ -39,4 +39,14 @@ export const TRACKS = {
     start(a, bus, tr) { drone(a, bus, tr, [65.4, 98], { gain: 0.03, lp: 260 }); },
     step(a, bus, t, n, spb) { const sc = [60, 62, 66, 67, 69, 71, 74]; if (n % 3 !== 2 || Math.random() < 0.3) a.note(R(sc) + R([0, 12]), t, spb * 1.2, { type: 'sine', gain: 0.06, dest: bus, send: 0.8, rel: 0.6 }); if (n % 8 === 0) a.note(36, t, spb * 3, { type: 'triangle', gain: 0.09, dest: bus, lp: 300 }); },
   },
+  forest: {   // bosque del revés: flauta hueca sobre un bordón; entre frases se cuela la nana de seis notas (la misma de la Sala Blanca)
+    bpm: 62, sub: 1,
+    start(a, bus, tr) { drone(a, bus, tr, [49, 73.4], { gain: 0.035, lp: 300 }); air(a, bus, tr, { gain: 0.03, lp: 700 }); },
+    step(a, bus, t, n, spb) {
+      const nana = [67, 71, 74, 71, 69, 66], k = n % 16;
+      if (k < 6) a.note(nana[k] + 12, t, spb * 1.8, { type: 'sine', gain: 0.055, dest: bus, send: 0.9, rel: 1.4 });
+      else if (k === 8 && Math.random() < 0.7) a.note(R([55, 59, 62]), t, spb * 4, { type: 'triangle', gain: 0.05, dest: bus, lp: 600, send: 0.5 });
+      else if (Math.random() < 0.18) a.note(R([79, 83, 86, 74]), t, spb * 1.2, { type: 'sine', gain: 0.03, dest: bus, send: 1, rel: 1.2 });
+    },
+  },
 };

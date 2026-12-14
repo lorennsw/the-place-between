@@ -56,6 +56,9 @@ export const tex = {
       for (let y = 0; y < 32; y += 8) { px(0, y, shade(base, 0.45), 32, 1); const o = (y / 8) % 2 ? 8 : 0; for (let x = o; x < 32; x += 16) px(x, y, shade(base, 0.45), 1, 8); }
     });
   },
+  // el "suelo" del bosque del revés es una copa de árbol: hojas apretadas
+  canopy(base = 0x3f5a34) { return make(`canopy${base}`, 32, 32, ({ px, R }) => { noisy(px, R, 32, 32, base, 0.22); for (let i = 0; i < 40; i++) { const x = (R() * 30) | 0, y = (R() * 30) | 0, c = shade(base, R() < 0.5 ? 0.7 : 1.3); px(x, y, c, 2, 1); px(x + 1, y + 1, c, 1, 2); } }); },
+  bark(base = 0x4a3426) { return make(`bark${base}`, 32, 32, ({ px, R }) => { for (let x = 0; x < 32; x++) { const col = shade(base, 0.75 + ((x >> 2) % 2) * 0.22); for (let y = 0; y < 32; y++) px(x, y, shade(col, 1 + (R() - 0.5) * 0.2)); } for (let i = 0; i < 14; i++) px((R() * 32) | 0, (R() * 28) | 0, shade(base, 0.45), 1, 4); }); },
   void(base = 0x14121c) { return make(`void${base}`, 32, 32, ({ px, R }) => { noisy(px, R, 32, 32, base, 0.3); }); },
   metal(base = 0x6a6e78) { return make(`mt${base}`, 32, 32, ({ px, R }) => { noisy(px, R, 32, 32, base, 0.12); px(0, 0, shade(base, 0.5), 32, 1); px(0, 0, shade(base, 0.5), 1, 32); px(3, 3, shade(base, 1.3), 2, 2); px(27, 3, shade(base, 1.3), 2, 2); px(3, 27, shade(base, 1.3), 2, 2); px(27, 27, shade(base, 1.3), 2, 2); }); },
   solid(c) { return make(`solid${c}`, 8, 8, ({ px, R }) => noisy(px, R, 8, 8, c, 0.08)); },
@@ -96,6 +99,7 @@ export const tex = {
       if (kind === 'null') { px(2, 2, 0x111111, 3, 3); px(11, 2, 0x111111, 3, 3); px(3, 8, 0x111111, 10, 1); px(5, 6, 0x111111, 6, 1); }
       if (kind === 'ghost') { px(0, 0, 0xd8dcf0, 16, 16); px(3, 5, 0x181828, 3, 4); px(10, 5, 0x181828, 3, 4); px(6, 11, 0x181828, 4, 2); }
       if (kind === 'stool') { px(0, 0, 0x7a5a3a, 16, 16); px(3, 5, 0xf0f0e0, 3, 3); px(10, 5, 0xf0f0e0, 3, 3); px(4, 6, 0x111111, 1, 1); px(11, 6, 0x111111, 1, 1); px(5, 11, 0x111111, 6, 1); }
+      if (kind === 'root') { px(0, 0, 0x5a4230, 16, 16); for (let y = 0; y < 16; y += 3) px(0, y, 0x3e2c20, 16, 1); px(2, 4, 0x1a120c, 4, 1); px(10, 4, 0x1a120c, 4, 1); px(3, 5, 0xe8d8a0, 2, 1); px(11, 5, 0xe8d8a0, 2, 1); px(7, 7, 0x3e2c20, 2, 3); px(4, 12, 0x1a120c, 8, 1); px(3, 11, 0x1a120c, 1, 1); px(12, 11, 0x1a120c, 1, 1); }
       if (kind === 'blank') { px(0, 0, 0xcfc8b8, 16, 16); }
     });
   },

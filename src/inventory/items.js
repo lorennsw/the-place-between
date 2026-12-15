@@ -8,5 +8,10 @@ export const ITEMS = {
   tuesday: { name: 'Un martes (usado)', kind: 'EXTRAÑO', icon: 'tuesday', desc: 'Un martes. Está un poco gastado por los bordes y huele a lluvia de otra ciudad. No se puede gastar, pero tampoco devolver.', later: 'Cap. 4: ocupa el hueco de un día que le falta a alguien.' },
   cartridge: { name: 'Cartucho sin etiqueta', kind: 'EXTRAÑO', icon: 'cartridge', desc: 'Un cartucho gris con una pegatina descolorida: sólo se lee «...OY». Si te lo acercas al oído se oye una musiquilla de cuatro notas. Alegre. Un poco triste.', later: 'Final secreto: el cartucho guarda la partida de otro.' },
   ring_map: { name: 'Mapa-anillo', kind: 'LLAVE', icon: 'ticket', desc: 'Un disco de corteza con anillos concéntricos que, mirados de dentro hacia fuera, dibujan un mapa. Doña Raíz dice que enseña las vueltas que da este lugar. Los caminos son los anillos; tú eres la mancha.' },
+  seed_rojo: { name: 'Semilla roja', kind: 'EXTRAÑO', icon: 'seed_rojo', desc: 'Una semilla roja, tibia, sacada de un tocón con cinta rojo. Doña Raíz las quiere ordenadas por edad: de la más joven a la más vieja.' },
+  seed_azul: { name: 'Semilla azul', kind: 'EXTRAÑO', icon: 'seed_azul', desc: 'Una semilla azul, tibia, sacada de un tocón con cinta azul. Doña Raíz las quiere ordenadas por edad: de la más joven a la más vieja.' },
+  seed_verde: { name: 'Semilla verde', kind: 'EXTRAÑO', icon: 'seed_verde', desc: 'Una semilla verde, tibia, sacada de un tocón con cinta verde. Doña Raíz las quiere ordenadas por edad: de la más joven a la más vieja.' },
+  seed_amarillo: { name: 'Semilla amarilla', kind: 'EXTRAÑO', icon: 'seed_amarillo', desc: 'Una semilla amarilla, tibia, sacada de un tocón con cinta amarillo. Doña Raíz las quiere ordenadas por edad: de la más joven a la más vieja.' },
+  seed_violeta: { name: 'Semilla violeta', kind: 'EXTRAÑO', icon: 'seed_violeta', desc: 'Una semilla violeta, tibia, sacada de un tocón con cinta violeta. Doña Raíz las quiere ordenadas por edad: de la más joven a la más vieja.' },
 };
 export const KIND_ORDER = ['LLAVE', 'HERRAMIENTA', 'EXTRAÑO'];

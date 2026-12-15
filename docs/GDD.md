@@ -138,13 +138,18 @@ Enseña: movimiento, cámara, interacción, diálogos, inventario, memoria, diar
 **Memorias:** `mem_lamp`, `mem_pip_story`, `mem_mim_bunk`, `mem_drawing`.
 **Duración objetivo:** 50–70 min en versión completa (con relleno de exploración real: +2 localizaciones, +2 misiones menores, +1 conversación opcional con cada NPC). *Versión actual ≈ 25–35 min (ver §15).*
 
-### Cap. 2 — THE UPSIDE FOREST
-Bosque donde los árboles crecen hacia abajo (el «suelo» es la copa). Animales que hablan de **sucesos futuros**. 
-**Localizaciones (5):** El Claro Colgante · La Cañada del Revés · Casa de Doña Raíz · El Lago-Cielo · El Camino Corto.
-**Puzles:** (1) *Anillos de los troncos*: leer los anillos del revés da la ruta; (2) *Cuervos contradictorios*: de tres pistas, una sola es veraz (la que dice «mentira» en voz baja); (3) *Objeto que existe sólo cuando no lo miras* (reutiliza la mecánica del sello, ahora con un puente); (4) *Eco de segunda mano* (Cap. 1) sirve para repetir un aviso de Doña Raíz.
-**Narrativa:** Zorro Ayer anuncia el nombre del NPC que el jugador conocerá en el Cap. 3 y una frase del Cap. 6. Primer encuentro cercano con La Alta (a 10 m, de espaldas).
-**Memoria:** `mem_forest_cradle` (una cuna de la que cuelga la lámpara).
-**Duración:** 60–80 min.
+### Cap. 2 — THE UPSIDE FOREST *(★ implementado)*
+Bosque donde los árboles crecen hacia abajo (el «suelo» es la copa). Animales que hablan de **sucesos futuros**.
+**Localizaciones (4):** El Claro Colgante · La Cañada del Revés · El Lago-Cielo · Casa de Doña Raíz. (Pendientes: Camino Corto como zona propia.)
+**Cadena principal:** contar los anillos de 5 tocones (2 en el Claro, 1 antes del abismo, 1 después, 1 que guarda el lago) → cada uno da una semilla → deducir el poste del puente con los 3 cuervos → repetir al revés las luces del lago → ordenar las 5 semillas por edad en las raíces de Doña Raíz → recuerdo de la cuna → bajar por las raíces.
+**Puzles (diseñados para no poder resolverse al azar):**
+- *P6 Cuervos*: 5 postes, 3 cuervos con 2 afirmaciones cada uno; dos mienten en todo, uno siempre dice verdad. Solución única por lógica (el Diario recoge lo dicho). Fallar devuelve a la entrada de la cañada.
+- *P7 Puente tímido*: sólo existe con los ojos cerrados junto al poste correcto.
+- *P5 Anillos*: 5 semillas ordenadas por edad (1–5 anillos) en 5 raíces; si se falla las semillas vuelven. El Diario lleva el registro de anillos.
+- *P14 Lago-Cielo*: Simon al revés, 3 rondas (3/4/5 luces) con secuencia aleatoria cada vez; premio: el 5.º tocón.
+**Narrativa:** Zorro Ayer anuncia a la Notaria (Cap. 3) y una frase del Cap. 6. La Alta aparece de espaldas, a 10 m.
+**Memoria:** `mem_forest_cradle`. **Secretos:** `s_fox, s_snail, s_rings, s_bridge, s_crow_logic, s_lake`.
+**Duración:** ≈ 30–40 min en esta versión (objetivo 60–80 min).
 
 ### Cap. 3 — THE CITY THAT FORGOT («Olvidanza»)
 Una ciudad cuyos habitantes olvidaron sus nombres. **Los recuerdos son moneda.** 

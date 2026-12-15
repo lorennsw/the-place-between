@@ -152,6 +152,9 @@ Bosque donde los árboles crecen hacia abajo (el «suelo» es la copa). Animales
 **Duración:** ≈ 30–40 min en esta versión (objetivo 60–80 min).
 
 ### Cap. 3 — THE CITY THAT FORGOT («Olvidanza»)
+
+> **IMPLEMENTADO (versión jugable, ≈30–40 min):** 4 zonas (Plaza del Registro, Mercado de Recuerdos, Calle de los Relojes, Teatro Sin Obra). Registro de nombres (P8) con pistas escritas dispersas y un chisme falso de Gerald; recuerdos como moneda (Gerald «trámite urgente», Mercadera, Hermanas Casi); decisión moral de las Casi (dar la razón a una / prestar un recuerdo propio); Orfeo y las 3:10; nombre prestado «EUSEBIO» vs. susurrar «TEO» a la fuente (`remembered_name`, `name_in_registry`). Pendiente: Tejados y Alcantarillas de Nombres, más pistas urbanas y consecuencias en Cap. 4–6.
+
 Una ciudad cuyos habitantes olvidaron sus nombres. **Los recuerdos son moneda.** 
 **Localizaciones (6):** Plaza del Registro · Mercado de Recuerdos · Calle de los Relojes · El Teatro Sin Obra · Los Tejados · Alcantarillas de Nombres.
 **Sistemas:** comerciantes, **misiones secundarias** (Las Hermanas Casi; el Relojero; el Teatro), **decisiones** (vender/regalar un recuerdo: afecta a Mim y a finales), relaciones persistentes, secretos urbanos (la fuente de nombres).

@@ -102,6 +102,7 @@ export class Game {
   }
   // ---------- inventario, memoria, diario ----------
   giveItem(id) { if (!ITEMS[id]) { console.error('[objeto] desconocido', id); return; } if (this.state.give(id)) { this.audio.sfx('pickup'); this.toast('Recibes: ' + ITEMS[id].name); } }
+  memTitle(id) { return MEMORIES[id]?.title; }
   takeItem(id) { this.state.take(id); }
   async giveMemory(id) {
     const m = MEMORIES[id]; if (!m) { console.error('[memoria] desconocida', id); return; }
@@ -118,12 +119,12 @@ export class Game {
   async completeChapter(n) {
     this.cutscene = true; const S = this.state, m = this.meta;
     if (!m.chaptersCompleted.includes(n)) m.chaptersCompleted.push(n); m.totalPlaytime += 0; await this.saveMeta();
-    const TITLES = { 1: 'THE FORGOTTEN LOBBY', 2: 'THE UPSIDE FOREST' }, NEXT = { 1: ['glade', 'default', 'THE UPSIDE FOREST'] };
+    const TITLES = { 1: 'THE FORGOTTEN LOBBY', 2: 'THE UPSIDE FOREST', 3: 'THE CITY THAT FORGOT' }, NEXT = { 1: ['glade', 'default', 'THE UPSIDE FOREST', '«Aquí los árboles crecen hacia abajo. Mira dónde pisas.»'], 2: ['plaza', 'default', 'THE CITY THAT FORGOT', '«Aquí nadie recuerda su nombre. Procura no regalar el tuyo.»'] };
     await this.ui.fade(1, 1400); this.audio.silence(1);
     await this.ui.card(`CAPÍTULO ${n} COMPLETADO`, TITLES[n] || '', `Tiempo: ${fmtTime(S.playtime)}  ·  Recuerdos: ${S.memories.length}  ·  Objetos: ${S.items.length}  ·  Secretos: ${m.secrets.length}`);
     S.set('ch' + n + '_done', 1);
     if (NEXT[n]) {   // el capítulo siguiente existe: pasamos a él
-      const [zone, spawn, title] = NEXT[n]; await this.ui.card(`CAPÍTULO ${n + 1}`, title, '«Aquí los árboles crecen hacia abajo. Mira dónde pisas.»');
+      const [zone, spawn, title, quote] = NEXT[n]; await this.ui.card(`CAPÍTULO ${n + 1}`, title, quote);
       this.world.transitioning = true; try { await this.world.load(zone, spawn); this.player.lock(true); await this.onEnterZone(zone, spawn, null); } finally { this.world.transitioning = false; }
       await this.ui.fade(0, 900); this.cutscene = false; this.player.lock(false); await this.autosave(true); return;
     }

@@ -49,4 +49,14 @@ export const TRACKS = {
       else if (Math.random() < 0.18) a.note(R([79, 83, 86, 74]), t, spb * 1.2, { type: 'sine', gain: 0.03, dest: bus, send: 1, rel: 1.2 });
     },
   },
+  city: {   // Olvidanza: acordeón de tres notas que no recuerda la cuarta, bajo un tic-tac apagado
+    bpm: 84, sub: 1,
+    start(a, bus, tr) { drone(a, bus, tr, [55, 82.4], { gain: 0.03, lp: 280 }); },
+    step(a, bus, t, n, spb) {
+      const mel = [62, 65, 69, null, 62, 65, 67, null], k = n % 8;
+      if (mel[k]) a.note(mel[k] + (n % 32 < 16 ? 0 : -5), t, spb * 1.6, { type: 'sawtooth', gain: 0.03, dest: bus, lp: 900, send: 0.6, rel: 0.8 });
+      if (n % 2 === 0) a.note(110, t, 0.04, { type: 'square', gain: 0.018, dest: bus, lp: 1800 });
+      if (k === 4 && Math.random() < 0.5) a.note(R([50, 55, 57]), t, spb * 3, { type: 'triangle', gain: 0.05, dest: bus, lp: 500, send: 0.5 });
+    },
+  },
 };

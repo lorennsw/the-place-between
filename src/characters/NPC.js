@@ -2,16 +2,17 @@ import * as THREE from 'three';
 import { SkeletonActor, loadSkeletonGLB, loadSkeletonTexture } from './SkeletonActor.js';
 import { buildGhost, buildStool, buildNull, buildTall } from './Props.js';
 import { buildFox, buildCrow, buildSnail, buildRoot } from './Forest.js';
+import { buildNotary, buildOrfeo, buildTwin, buildMerchant, buildCitizen } from './City.js';
 import { ps1Material } from '../engine/PS1Material.js';
 import { tex } from '../engine/Textures.js';
 
-const BUILD = { ghost: buildGhost, stool: buildStool, null: buildNull, tall: buildTall, fox: buildFox, crow: buildCrow, snail: buildSnail, root: buildRoot };
+const BUILD = { ghost: buildGhost, stool: buildStool, null: buildNull, tall: buildTall, fox: buildFox, crow: buildCrow, snail: buildSnail, root: buildRoot, notary: buildNotary, orfeo: buildOrfeo, twinA: () => buildTwin(0xc8a040), twinB: () => buildTwin(0x5a7ac8, 0x6a4a2a), merchant: buildMerchant, baker: () => buildCitizen('baker'), lamp: () => buildCitizen('lamp'), sew: () => buildCitizen('sew'), kid: () => buildCitizen('kid'), tuner: () => buildCitizen('tuner') };
 // PNJ genérico. kind: 'skeleton' | 'ghost' | 'stool' | 'null' | 'tall' | 'gbc'
 export class NPC {
   constructor(def) {
     Object.assign(this, { id: def.id, name: def.name || def.id, kind: def.kind, x: def.x, z: def.z, yaw: def.yaw || 0, voice: def.voice || {}, convId: def.convId, radius: def.radius ?? 1.6, face: def.face !== false, bob: def.bob || 0 });
     this.root = new THREE.Group(); this.root.position.set(this.x, def.y || 0, this.z); this.root.rotation.y = this.yaw;
-    this.root.userData.barkY = { ghost: 1.55, stool: 1.6, null: 2.2, tall: 3.6, fox: 1.9, crow: 1.6, snail: 0.9, root: 3.6 }[def.kind] ?? (1.35 * (def.scale || 1) + 0.3); this.base = def.y || 0; this.t = Math.random() * 6; this.stare = 0; this.barkTimer = 0; this.visible = true; this.alpha = 1; this.state = 'idle';
+    this.root.userData.barkY = { ghost: 1.55, stool: 1.6, null: 2.2, tall: 3.6, fox: 1.9, crow: 1.6, snail: 0.9, root: 3.6, notary: 2.3, orfeo: 1.8, twinA: 1.7, twinB: 1.7, merchant: 2.0, baker: 1.9, lamp: 2.1, sew: 1.9, kid: 1.5, tuner: 1.9 }[def.kind] ?? (1.35 * (def.scale || 1) + 0.3); this.base = def.y || 0; this.t = Math.random() * 6; this.stare = 0; this.barkTimer = 0; this.visible = true; this.alpha = 1; this.state = 'idle';
     this.shadow = new THREE.Mesh(new THREE.CircleGeometry(def.shadow ?? 0.4, 8), ps1Material({ map: null, color: 0x000000, unlit: true, alpha: 0.5, depthWrite: false }));
     this.shadow.rotation.x = -Math.PI / 2; this.shadow.position.y = 0.025;
     if (def.kind === 'skeleton' || def.kind === 'gbc') {

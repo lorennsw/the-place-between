@@ -16,6 +16,11 @@ export const SECRETS = {
   s_crow_logic: { level: 'hard', title: 'Lógica de cuervos',   hint: 'Cruza el puente sin equivocarte de poste ni una vez.' },
   s_lake:     { level: 'hard',   title: 'Reflejo sin una onda',  hint: 'Hay lagos que se dejan resolver a la primera.' },
   s_rings:    { level: 'story',  title: 'Leer del revés',       hint: 'Los años de un árbol caído se cuentan al otro lado.' },
+  s_names:    { level: 'story',  title: 'Nombres en regla',        hint: 'Lo escrito consta; lo dicho, no.' },
+  s_urgent:   { level: 'story',  title: 'Trámite urgente',         hint: 'Todo tiene un precio, incluso la comodidad.' },
+  s_clocks:   { level: 'story',  title: 'Las 3:10',                hint: 'Todos los relojes de la calle esconden la misma hora.' },
+  s_fountain: { level: 'story',  title: 'La fuente que escucha',   hint: 'Una fuente de nombres guarda lo que susurran sus visitantes.' },
+  s_lemons:   { level: 'story',  title: 'Casi hermanas',           hint: 'A veces la verdad es que las dos tienen razón.' },
   s_bridge:   { level: 'story',  title: 'Un puente tímido',     hint: 'Hay cosas que sólo existen cuando no las miras.' },
   s_mim_again: { level: 'meta', title: 'Otra vez por aquí',    hint: 'Algunos te recuerdan de otras partidas.' },
 };

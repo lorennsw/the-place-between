@@ -6,6 +6,7 @@ import { buildWitch } from '../characters/Witch.js';
 // Retrato 3D del diálogo: el modelo se renderiza en baja resolución sobre un canvas transparente que sobresale del marco.
 import { buildGhost, buildStool } from '../characters/Props.js';
 import { buildFox, buildCrow, buildSnail, buildRoot } from '../characters/Forest.js';
+import { buildNotary, buildOrfeo, buildTwin, buildMerchant } from '../characters/City.js';
 import { SkeletonActor, loadSkeletonGLB, loadSkeletonTexture } from '../characters/SkeletonActor.js';
 import { ps1Material } from '../engine/PS1Material.js';
 import { tex } from '../engine/Textures.js';
@@ -29,6 +30,11 @@ const BUILD = {
   fox: async () => ({ root: buildFox(), cam: CAM([0.1, 1.2, 2.6], [0, 1.05, 0]), yaw: 0.3 }),
   crow: async () => ({ root: buildCrow(), cam: CAM([0.1, 0.8, 2.0], [0, 0.75, 0], 32), yaw: 0.3 }),
   snail: async () => ({ root: buildSnail(), cam: CAM([0.2, 0.5, 1.8], [0, 0.3, 0], 32), yaw: 0.5 }),
+  notary: async () => ({ root: buildNotary(), cam: CAM([0.1, 1.5, 3.3], [0, 1.3, 0], 30), yaw: 0.25 }),
+  orfeo: async () => ({ root: buildOrfeo(), cam: CAM([0.1, 1.0, 2.6], [0, 0.95, 0], 30), yaw: 0.25 }),
+  twinA: async () => ({ root: buildTwin(0xc8a040), cam: CAM([0.1, 1.0, 2.6], [0, 0.95, 0], 30), yaw: 0.25 }),
+  twinB: async () => ({ root: buildTwin(0x5a7ac8, 0x6a4a2a), cam: CAM([0.1, 1.0, 2.6], [0, 0.95, 0], 30), yaw: -0.25 }),
+  merchant: async () => ({ root: buildMerchant(), cam: CAM([0.1, 1.2, 3.0], [0, 1.05, 0], 30), yaw: 0.25 }),
   root: async () => ({ root: buildRoot(), cam: CAM([0.1, 2.5, 4.4], [0, 2.4, 0], 36), yaw: 0.15 }),
   skull: skel('base'), pip: skel('variant2'), gbc: skel('gbc'), door,
 };

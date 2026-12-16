@@ -32,6 +32,18 @@ const SCENES = {
     o.actor.root.position.set(-1.5, 0.02 + 0.406 - 0.185, 0.4); o.actor.root.rotation.y = 1.1; o.actor.root.scale.setScalar(0.8); o.actor.snap('sit');
     return { ambient: 0x1a1830, sun: 0x000000, fog: 0x05050e, fogNear: 6, fogFar: 15, off: 0.2, cam(t) { return [Math.sin(t * 0.2) * 0.8 + 0.6, 2.2, 4.4, 0, 0.8, 0]; }, tick(t) { o.shade.position.x = Math.sin(t * 1.2) * 0.04; o.shade.rotation.z = Math.sin(t * 1.2) * 0.06; } };
   },
+  // la mesa de los limones (recuerdo del Cap. 3)
+  lemons(z, g, o) {
+    z.floor({ w: 14, d: 14, map: tex.wood(0x7a5a3a), tile: 2 });
+    box(g, 14, 4, 0.2, tex.solid(0xd8c898), 0, 0, -3);
+    const wood = tex.wood(0xc8a070);
+    box(g, 2.2, 0.1, 1.2, wood, 0, 0.7, 0); for (const [x, zz] of [[-1, -0.5], [1, -0.5], [-1, 0.5], [1, 0.5]]) box(g, 0.1, 0.7, 0.1, wood, x, 0, zz);
+    for (let i = 0; i < 7; i++) box(g, 0.2, 0.14, 0.2, tex.solid(0xf0d848), -0.7 + (i % 4) * 0.45, 0.8 + (i > 3 ? 0.14 : 0), (i % 2) * 0.25 - 0.1);
+    box(g, 0.5, 0.2, 0.5, tex.solid(0xe8e0d0), 0.6, 0.8, 0.2);
+    z.light(0, 2.2, 1.0, 0xffe8a0, 8, 1.8, 0.05);
+    o.actor.root.position.set(-1.9, 0, 0.9); o.actor.root.rotation.y = 1.0; o.actor.root.scale.setScalar(0.9); o.actor.snap('idle');
+    return { ambient: 0x3a3020, sun: 0x000000, fog: 0x14100a, fogNear: 6, fogFar: 15, off: 0.2, cam(t) { return [Math.sin(t * 0.2) * 0.6 + 0.4, 2.0, 4.6, 0, 0.9, 0]; }, tick() {} };
+  },
   // la abuela lee junto a la cama de hospital; Teo (el esqueleto) escucha
   lamp(z, g, o) {
     z.floor({ w: 14, d: 14, map: tex.tile ? tex.tile(0x7a8088) : tex.stone(0x6a7078), tile: 2 });
